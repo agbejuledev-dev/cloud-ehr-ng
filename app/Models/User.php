@@ -64,14 +64,50 @@ class User extends Authenticatable
 
     public function hasRole(string $role): bool
     {
+        if ($this->relationLoaded('roles')) {
+            return $this->roles->contains('slug', $role);
+        }
+
         return $this->roles()->where('slug', $role)->exists();
+    }
+
+    /** @param array<int, string> $roles */
+    public function hasAnyRole(array $roles): bool
+    {
+        if ($this->relationLoaded('roles')) {
+            return $this->roles->contains(fn (Role $role): bool => in_array($role->slug, $roles, true));
+        }
+
+        return $this->roles()->whereIn('slug', $roles)->exists();
     }
 
     public function hasPermission(string $permission): bool
     {
         return $this->roles()
+            ->where('is_active', true)
             ->whereHas('permissions', fn ($query) => $query->where('slug', $permission))
             ->exists();
+    }
+
+    public function isActive(): bool
+    {
+        return $this->getRawOriginal('status', 'active') === 'active'
+            && $this->getRawOriginal('deactivated_at') === null
+            && $this->getRawOriginal('deleted_at') === null;
+    }
+
+    public function primaryRole(): ?Role
+    {
+        if ($this->relationLoaded('roles')) {
+            return $this->roles->first();
+        }
+
+        return $this->roles()->orderBy('name')->first();
+    }
+
+    public function auditLogs(): HasMany
+    {
+        return $this->hasMany(AuditLog::class);
     }
 
     public function registeredPatients(): HasMany

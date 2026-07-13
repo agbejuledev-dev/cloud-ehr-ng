@@ -18,9 +18,18 @@
                     <small class="d-block text-secondary fw-normal mt-1">Nigerian Hospital EHR</small>
                 </span>
             </a>
-            <span class="badge rounded-pill text-bg-light border">
-                Laravel {{ app()->version() }}
-            </span>
+
+            <div class="d-flex align-items-center gap-2">
+                @auth
+                    <a class="btn btn-primary" href="{{ route('dashboard') }}">
+                        <i class="bi bi-grid me-1"></i> Dashboard
+                    </a>
+                @else
+                    <a class="btn btn-outline-primary" href="{{ route('login') }}">
+                        <i class="bi bi-shield-lock me-1"></i> Staff Login
+                    </a>
+                @endauth
+            </div>
         </div>
     </nav>
 
@@ -30,7 +39,7 @@
 
     <footer class="container py-5 text-center footer-note">
         <p class="mb-1">CloudEHR NG &copy; <span data-current-year>{{ now()->year }}</span></p>
-        <p class="mb-0">Final-year Cybersecurity Project — Phase 1 Foundation</p>
+        <p class="mb-0">Final-year Cybersecurity Project — Secure Healthcare Information Management</p>
     </footer>
 </body>
 </html>

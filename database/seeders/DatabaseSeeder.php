@@ -15,5 +15,9 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             DrugSeeder::class,
         ]);
+
+        if (! app()->isProduction()) {
+            $this->call(AuthenticationUserSeeder::class);
+        }
     }
 }

@@ -1,21 +1,30 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Providers;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // Application services are registered by module in later phases.
+        // Application services are registered by module as the system grows.
     }
 
     public function boot(): void
     {
         Paginator::useBootstrapFive();
+
+        Password::defaults(fn (): Password => Password::min(12)
+            ->letters()
+            ->mixedCase()
+            ->numbers()
+            ->symbols());
 
         Model::preventLazyLoading(! app()->isProduction());
         Model::preventSilentlyDiscardingAttributes(! app()->isProduction());

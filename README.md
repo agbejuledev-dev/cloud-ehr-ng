@@ -1,94 +1,103 @@
 # CloudEHR NG
 
 **Project:** Development of a Cloud-Based Electronic Health Record (EHR) System for Nigerian Hospitals  
-**Completed phase:** 2 — Professional Database Design  
+**Completed phase:** 3 — Authentication and Access Foundation  
 **Backend:** Laravel 12 / PHP 8.3+  
 **Frontend:** Blade, Bootstrap 5, JavaScript, AJAX, Vite  
 **Database:** MySQL 8+
 
 CloudEHR NG is a secure, modular healthcare application intended to replace paper-based patient record workflows while preserving confidentiality, integrity and availability.
 
-## Completed deliverables
+## Completed phases
 
 ### Phase 1 — Project Setup
 
-- Laravel 12 application foundation.
-- MySQL-first configuration.
-- Bootstrap 5, Bootstrap Icons, Chart.js, Axios and Vite.
-- Database-backed sessions, queue, cache, mail and storage configuration.
-- Application health endpoints (`/up` and `/health`).
-- PHPUnit, Laravel Pint and GitHub Actions foundations.
+Laravel 12, MySQL, Blade, Bootstrap, Vite, secure database sessions, health endpoints, tests, CI and cloud-ready configuration.
 
 ### Phase 2 — Database Design
 
-- Hospital departments.
-- Six required RBAC roles and granular permission matrix.
-- Extended healthcare staff profile fields on users.
-- Patient demographics, emergency contacts and next-of-kin records.
-- Appointments and rescheduling lineage.
-- Medical histories, vital signs and nursing notes.
-- Consultations and diagnoses.
-- Drug catalogue, prescriptions and dispensing lifecycle.
-- Laboratory requests, PDF/file metadata and results.
-- Immutable audit-log structure and database notifications.
-- Eloquent models, relationships, factories and idempotent seeders.
-- Public ULIDs, foreign keys, indexes and soft deletion where appropriate.
-- Data dictionary, ER diagram and Chapter Four evidence checklist.
+Departments, RBAC, patients, appointments, medical histories, vital signs, consultations, diagnoses, prescriptions, laboratory records, audit logs, notifications, models, factories, seeders, ER diagram and data dictionary.
 
-Authentication screens, authorization middleware, clinical interfaces and controllers are introduced in their approved later phases.
+### Phase 3 — Authentication
 
-## Local requirements
+- Staff login and logout.
+- Remember-me authentication.
+- Login throttling after repeated failures.
+- Inactive and deactivated account blocking.
+- Session regeneration and secure logout invalidation.
+- Forgot-password and token-based password reset.
+- Strong password policy: 12+ characters, mixed case, number and symbol.
+- Forced password-change middleware for temporary passwords.
+- Profile viewing and updates.
+- Password changes that terminate other database sessions.
+- Role and permission middleware aliases.
+- Role-aware authenticated dashboard foundation.
+- Authentication and profile audit events.
+- Six development-only demonstration accounts.
+- Feature tests for login, logout, password reset, profile, authorization and auditing.
 
-- PHP 8.3 or newer
-- Composer 2
-- MySQL 8+
-- Node.js 20+ and npm
-- PHP extensions: `curl`, `fileinfo`, `mbstring`, `openssl`, `pdo_mysql`, `tokenizer`, `xml`
+Public registration is intentionally disabled. Hospital staff accounts are created by administrators in the later user-management phase.
 
-## Phase 2 update commands
+## Applying the Phase 3 patch
 
-From an existing Phase 1 installation:
-
-```bash
-php artisan migrate
-php artisan db:seed
-php artisan test
-vendor/bin/pint --test
-```
-
-Windows PowerShell:
+From the extracted patch folder in Windows PowerShell:
 
 ```powershell
-php artisan migrate
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+.\apply-phase-3.ps1 -ProjectPath "C:\path\to\cloud-ehr-ng-phase-1"
+```
+
+Then, from the Laravel project:
+
+```powershell
+php artisan optimize:clear
 php artisan db:seed
+npm run build
 php artisan test
 vendor\bin\pint --test
 ```
 
-Inspect the migration state:
+No new migration is required in Phase 3 because the authentication tables and staff lifecycle columns were created in Phases 1 and 2.
 
-```bash
-php artisan migrate:status
+## Development login accounts
+
+The following accounts are created only when `APP_ENV` is not `production`:
+
+| Role | Email |
+|---|---|
+| Administrator | `admin@cloudehr.ng` |
+| Doctor | `doctor@cloudehr.ng` |
+| Nurse | `nurse@cloudehr.ng` |
+| Records Officer | `records@cloudehr.ng` |
+| Laboratory Scientist | `laboratory@cloudehr.ng` |
+| Pharmacist | `pharmacist@cloudehr.ng` |
+
+Development password for all six accounts:
+
+```text
+CloudEHR@2026!
 ```
 
-## Fresh installation
+Never use these demonstration credentials in production. The seeder refuses to create them when the application environment is production.
 
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate --seed
-npm install
-npm run build
+## Password-reset email during local development
+
+The default local mailer writes outgoing messages to `storage/logs/laravel.log`. Request a reset link, then inspect the latest reset URL with:
+
+```powershell
+Get-Content .\storage\logs\laravel.log -Tail 100
 ```
 
-## Environment rules
+Production must use an approved SMTP or transactional email provider and HTTPS.
 
-- Never commit `.env` or real patient information.
+## Environment and security rules
+
+- Never commit `.env`, credentials, reset tokens or real patient information.
+- Keep `APP_DEBUG=false` in production.
+- Use HTTPS and `SESSION_SECURE_COOKIE=true` in production.
 - Use a unique `APP_KEY` in every environment.
-- Use HTTPS and secure cookies in production.
-- Use a restricted database account rather than MySQL root.
-- Back up the database before destructive migration or rollback operations.
+- Use a restricted MySQL account, not `root`.
+- Do not run development seeders against a production database.
 - Do not use real patient data in development, demonstrations or screenshots.
 
-See `docs/phase-02-database-design.md`, `docs/database/phase-02-data-dictionary.md` and `docs/database/cloud-ehr-erd.mmd`.
+See `docs/phase-03-authentication.md` and `docs/chapter-four-evidence/phase-03-checklist.md`.

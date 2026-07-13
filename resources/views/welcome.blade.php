@@ -1,16 +1,25 @@
 @extends('layouts.app')
 
-@section('title', 'CloudEHR NG — Project Foundation')
+@section('title', 'CloudEHR NG — Secure Hospital EHR')
 
 @section('content')
 <section class="hero-shell">
     <div class="container text-center">
-        <span class="hero-kicker"><i class="bi bi-shield-check"></i> Secure healthcare foundation initialized</span>
+        <span class="hero-kicker"><i class="bi bi-shield-check"></i> Secure staff authentication operational</span>
         <h1 class="hero-title">Cloud-Based Electronic Health Records for Nigerian Hospitals</h1>
         <p class="hero-copy">
-            The Laravel 12 foundation is ready. Database design, role-based access control, clinical workflows,
-            audit logging, testing, reporting and cloud deployment will be implemented in the approved phases.
+            CloudEHR NG now provides a normalized healthcare database, protected staff login, password recovery,
+            role-based authorization, secure account management and auditable authentication activity.
         </p>
+
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mt-4">
+            <a class="btn btn-primary btn-lg" href="{{ route('login') }}">
+                <i class="bi bi-person-lock me-2"></i>Open Staff Login
+            </a>
+            <a class="btn btn-outline-primary btn-lg" href="{{ route('health') }}">
+                <i class="bi bi-activity me-2"></i>View Health Endpoint
+            </a>
+        </div>
 
         <div class="row justify-content-center mt-5">
             <div class="col-xl-9">
@@ -19,13 +28,11 @@
                         <div>
                             <div class="d-flex align-items-center gap-2 fw-bold">
                                 <span class="status-dot" aria-hidden="true"></span>
-                                Application foundation operational
+                                Application, database and authentication services operational
                             </div>
-                            <p class="text-secondary mb-0 mt-2">Timezone: {{ config('app.timezone') }} · MySQL readiness monitoring enabled</p>
+                            <p class="text-secondary mb-0 mt-2">Timezone: {{ config('app.timezone') }} · MySQL connectivity and encrypted sessions enabled</p>
                         </div>
-                        <a class="btn btn-primary" href="{{ route('health') }}">
-                            <i class="bi bi-activity me-2"></i>Open health endpoint
-                        </a>
+                        <span class="badge rounded-pill text-bg-success px-3 py-2"><i class="bi bi-check-circle-fill me-1"></i> Phase 3</span>
                     </div>
                 </div>
             </div>
@@ -37,37 +44,32 @@
     <div class="row g-4">
         <div class="col-md-6 col-xl-3">
             <article class="phase-card">
-                <div class="phase-icon"><i class="bi bi-diagram-3"></i></div>
-                <h2 class="h5 mt-3">Modular Architecture</h2>
-                <p class="text-secondary mb-0">A clean Laravel structure prepared for independent patient, clinical, laboratory, pharmacy, reporting and security modules.</p>
+                <div class="phase-icon"><i class="bi bi-person-check-fill"></i></div>
+                <h2 class="h5 mt-3">Secure Authentication</h2>
+                <p class="text-secondary mb-0">Login, logout, remember-me, rate limiting, inactive-account blocking and secure session regeneration.</p>
             </article>
         </div>
         <div class="col-md-6 col-xl-3">
             <article class="phase-card">
-                <div class="phase-icon"><i class="bi bi-database-check"></i></div>
-                <h2 class="h5 mt-3">MySQL Ready</h2>
-                <p class="text-secondary mb-0">Strict MySQL configuration, UTF-8 support, InnoDB and environment-driven cloud database credentials.</p>
+                <div class="phase-icon"><i class="bi bi-key-fill"></i></div>
+                <h2 class="h5 mt-3">Password Recovery</h2>
+                <p class="text-secondary mb-0">Generic recovery responses, expiring reset tokens and strong password requirements protect staff accounts.</p>
             </article>
         </div>
         <div class="col-md-6 col-xl-3">
             <article class="phase-card">
-                <div class="phase-icon"><i class="bi bi-lock"></i></div>
-                <h2 class="h5 mt-3">Secure Defaults</h2>
-                <p class="text-secondary mb-0">Hashed passwords, encrypted server-side sessions, CSRF-ready AJAX and production cookie settings are established.</p>
+                <div class="phase-icon"><i class="bi bi-person-badge-fill"></i></div>
+                <h2 class="h5 mt-3">Role-Based Access</h2>
+                <p class="text-secondary mb-0">Administrator, doctor, nurse, records, laboratory and pharmacy permissions are enforced by middleware.</p>
             </article>
         </div>
         <div class="col-md-6 col-xl-3">
             <article class="phase-card">
-                <div class="phase-icon"><i class="bi bi-cloud-check"></i></div>
-                <h2 class="h5 mt-3">Cloud Prepared</h2>
-                <p class="text-secondary mb-0">Health checks, environment separation, queues, object storage configuration and CI checks support later deployment.</p>
+                <div class="phase-icon"><i class="bi bi-journal-check"></i></div>
+                <h2 class="h5 mt-3">Audit Trail</h2>
+                <p class="text-secondary mb-0">Login, logout, failed attempts, password recovery and profile changes are recorded with request metadata.</p>
             </article>
         </div>
-    </div>
-
-    <div class="text-center mt-5">
-        <span class="code-chip"><i class="bi bi-terminal"></i> composer run setup</span>
-        <span class="code-chip ms-2"><i class="bi bi-play-circle"></i> composer run dev</span>
     </div>
 </section>
 @endsection

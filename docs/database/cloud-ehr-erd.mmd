@@ -1,0 +1,26 @@
+erDiagram
+    DEPARTMENTS ||--o{ USERS : contains
+    USERS }o--o{ ROLES : assigned
+    ROLES }o--o{ PERMISSIONS : grants
+    USERS ||--o{ PATIENTS : registers
+    PATIENTS ||--o{ PATIENT_CONTACTS : has
+    PATIENTS ||--o{ APPOINTMENTS : books
+    DEPARTMENTS ||--o{ APPOINTMENTS : receives
+    USERS ||--o{ APPOINTMENTS : assigned_doctor
+    PATIENTS ||--o{ MEDICAL_HISTORIES : has
+    PATIENTS ||--o{ VITAL_SIGNS : has
+    APPOINTMENTS ||--o{ VITAL_SIGNS : includes
+    PATIENTS ||--o{ NURSING_NOTES : has
+    APPOINTMENTS ||--o{ NURSING_NOTES : includes
+    PATIENTS ||--o{ CONSULTATIONS : has
+    APPOINTMENTS ||--o| CONSULTATIONS : produces
+    USERS ||--o{ CONSULTATIONS : conducts
+    CONSULTATIONS ||--o{ DIAGNOSES : records
+    PATIENTS ||--o{ DIAGNOSES : receives
+    CONSULTATIONS ||--o{ PRESCRIPTIONS : creates
+    DRUGS ||--o{ PRESCRIPTIONS : referenced_by
+    PATIENTS ||--o{ PRESCRIPTIONS : receives
+    CONSULTATIONS ||--o{ LABORATORY_TESTS : requests
+    PATIENTS ||--o{ LABORATORY_TESTS : receives
+    LABORATORY_TESTS ||--o| LABORATORY_RESULTS : produces
+    USERS ||--o{ AUDIT_LOGS : performs

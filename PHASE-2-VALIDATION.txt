@@ -1,0 +1,21 @@
+CloudEHR NG — Phase 2 static validation
+Generated: 2026-07-13
+
+Validation completed:
+- 8 additive Phase 2 migrations present.
+- 19 new relational tables defined.
+- All required project tables are present across Phase 1 and Phase 2 migrations.
+- 17 Eloquent model classes plus shared public ULID concern present.
+- 13 factories present.
+- 4 seeders present, including six required healthcare roles.
+- 3 Phase 2 PHPUnit test classes present.
+- 56 PHP files under app, database and tests passed php -l syntax validation.
+- No .env file is included in the patch.
+- No Composer dependency changes are required.
+
+Runtime migrations and PHPUnit tests must be executed in the user's configured Laravel environment:
+  php artisan migrate
+  php artisan db:seed
+  vendor\\bin\\pint
+  php artisan test
+  vendor\\bin\\pint --test

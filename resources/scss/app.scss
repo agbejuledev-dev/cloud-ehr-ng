@@ -1,0 +1,117 @@
+﻿@import "bootstrap/scss/bootstrap";
+
+:root {
+    --ehr-primary: #0b5ed7;
+    --ehr-primary-dark: #073b88;
+    --ehr-accent: #16a085;
+    --ehr-bg: #f4f8fc;
+    --ehr-ink: #172033;
+    --ehr-muted: #6b7280;
+    --ehr-border: #dce6f0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top right, rgba(13, 110, 253, 0.12), transparent 32rem),
+        linear-gradient(180deg, #ffffff 0%, var(--ehr-bg) 100%);
+    color: var(--ehr-ink);
+}
+
+.navbar-brand-mark {
+    width: 2.65rem;
+    height: 2.65rem;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 0.85rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--ehr-primary), var(--ehr-accent));
+    box-shadow: 0 0.7rem 1.6rem rgba(11, 94, 215, 0.2);
+}
+
+.hero-shell {
+    padding: 5rem 0 3.5rem;
+}
+
+.hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid rgba(13, 110, 253, 0.2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--ehr-primary-dark);
+    font-weight: 700;
+    font-size: 0.82rem;
+}
+
+.hero-title {
+    max-width: 860px;
+    margin: 1.25rem auto 1rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
+    line-height: 1.02;
+}
+
+.hero-copy {
+    max-width: 760px;
+    margin: 0 auto;
+    color: var(--ehr-muted);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.status-card,
+.phase-card {
+    border: 1px solid var(--ehr-border);
+    border-radius: 1.2rem;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1rem 2.5rem rgba(31, 61, 94, 0.08);
+}
+
+.status-card {
+    padding: 1.5rem;
+}
+
+.phase-card {
+    height: 100%;
+    padding: 1.25rem;
+}
+
+.phase-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 0.85rem;
+    color: var(--ehr-primary);
+    background: rgba(13, 110, 253, 0.1);
+    font-size: 1.2rem;
+}
+
+.status-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #198754;
+    box-shadow: 0 0 0 0.3rem rgba(25, 135, 84, 0.12);
+}
+
+.code-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 0.65rem;
+    padding: 0.45rem 0.7rem;
+    background: #0f172a;
+    color: #dbeafe;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82rem;
+}
+
+.footer-note {
+    color: var(--ehr-muted);
+    font-size: 0.9rem;
+}
+

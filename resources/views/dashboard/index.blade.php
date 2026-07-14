@@ -53,6 +53,28 @@
         @endforeach
     </div>
 
+    @php $trendMax = max(1, ...$trend['values']); @endphp
+    <section class="content-card mt-4 dashboard-trend-card">
+        <div class="content-card-header">
+            <div>
+                <span class="section-kicker">Seven-day trend</span>
+                <h2>{{ $trend['title'] }}</h2>
+                <p>{{ $trend['description'] }}</p>
+            </div>
+            <div class="dashboard-trend-total"><span>7-day total</span><strong>{{ number_format($trend['total']) }}</strong></div>
+        </div>
+        <div class="dashboard-trend-chart" role="img" aria-label="{{ $trend['title'] }} seven-day chart">
+            @foreach ($trend['labels'] as $index => $label)
+                @php $trendHeight = max(6, (int) round(($trend['values'][$index] / $trendMax) * 100)); @endphp
+                <div class="dashboard-trend-column">
+                    <span class="dashboard-trend-value">{{ $trend['values'][$index] }}</span>
+                    <div><i style="height: {{ $trendHeight }}%"></i></div>
+                    <small>{{ $label }}</small>
+                </div>
+            @endforeach
+        </div>
+    </section>
+
     <div class="row g-4 mt-1">
         <div class="col-xl-8">
             <section class="content-card h-100">

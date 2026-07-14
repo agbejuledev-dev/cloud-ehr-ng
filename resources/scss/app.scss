@@ -2151,3 +2151,219 @@ body {
 .laboratory-status--cancelled { background: #f1f5f9; color: #475569; }
 .laboratory-result-summary { background: #f8fafc; border-left: .3rem solid #0284c7; border-radius: .8rem; color: #0f172a; line-height: 1.7; padding: 1rem 1.15rem; }
 @media (max-width: 767.98px) { .laboratory-hero { align-items: stretch; flex-direction: column; } }
+
+// Phase 10: reports, global search and dashboard charts
+.topbar-search {
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #dbe3ee;
+    border-radius: .75rem;
+    gap: .55rem;
+    min-width: 230px;
+    padding: .45rem .7rem;
+}
+
+.topbar-search i { color: #64748b; }
+.topbar-search input {
+    background: transparent;
+    border: 0;
+    color: #0f172a;
+    font-size: .85rem;
+    min-width: 0;
+    outline: 0;
+    width: 100%;
+}
+
+.report-hero,
+.search-hero {
+    align-items: center;
+    background: linear-gradient(135deg, #172554, #0369a1);
+    border-radius: 1.25rem;
+    color: #fff;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: space-between;
+    padding: 1.75rem;
+}
+
+.report-hero h2,
+.search-hero h2 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    margin: .7rem 0 .35rem;
+}
+
+.report-hero p,
+.search-hero p {
+    color: rgba(255, 255, 255, .8);
+    margin: 0;
+    max-width: 760px;
+}
+
+.report-period-badge {
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 230px;
+    padding: 1rem 1.2rem;
+}
+
+.report-period-badge span { color: rgba(255, 255, 255, .7); font-size: .75rem; text-transform: uppercase; }
+.report-period-badge strong { margin-top: .25rem; }
+
+.report-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.report-chart-legend span { align-items: center; color: #475569; display: inline-flex; font-size: .82rem; gap: .4rem; }
+.report-legend-dot { border-radius: 999px; display: inline-block; height: .65rem; width: .65rem; }
+.report-legend-dot--primary, .report-chart-bar--primary { background: #2563eb; }
+.report-legend-dot--info, .report-chart-bar--info { background: #06b6d4; }
+.report-legend-dot--success, .report-chart-bar--success { background: #16a34a; }
+
+.report-chart {
+    align-items: stretch;
+    display: flex;
+    gap: .45rem;
+    height: 260px;
+    overflow-x: auto;
+    padding-top: 1rem;
+}
+
+.report-chart-day {
+    display: grid;
+    flex: 1 0 34px;
+    grid-template-rows: 1fr auto;
+    min-width: 34px;
+    text-align: center;
+}
+
+.report-chart-bars {
+    align-items: end;
+    border-bottom: 1px solid #cbd5e1;
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+    min-height: 0;
+}
+
+.report-chart-bar {
+    border-radius: .3rem .3rem 0 0;
+    display: block;
+    min-height: 4px;
+    opacity: .88;
+    width: 28%;
+}
+
+.report-chart-day small { color: #64748b; font-size: .65rem; padding-top: .5rem; white-space: nowrap; }
+
+.report-inventory-grid,
+.report-breakdown-list {
+    display: grid;
+    gap: .75rem;
+}
+
+.report-inventory-grid div,
+.report-breakdown-list div {
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: .85rem;
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+}
+
+.report-inventory-grid span,
+.report-breakdown-list span { color: #64748b; font-size: .85rem; }
+.report-inventory-grid strong { font-size: 1.5rem; }
+
+.report-export-list,
+.search-result-list {
+    display: grid;
+    gap: .65rem;
+}
+
+.report-export-list a,
+.search-result-list a {
+    align-items: center;
+    border: 1px solid #e2e8f0;
+    border-radius: .85rem;
+    color: #0f172a;
+    display: flex;
+    justify-content: space-between;
+    padding: .9rem 1rem;
+    text-decoration: none;
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+.report-export-list a:hover,
+.search-result-list a:hover { border-color: #60a5fa; transform: translateY(-1px); }
+.report-export-list a span { align-items: center; display: flex; gap: .7rem; }
+.report-export-list a span > i { color: #16a34a; font-size: 1.25rem; }
+
+.global-search-form {
+    align-items: center;
+    background: #fff;
+    border-radius: 1rem;
+    display: flex;
+    gap: .7rem;
+    min-width: min(100%, 480px);
+    padding: .55rem;
+}
+
+.global-search-form > i { color: #64748b; margin-left: .45rem; }
+.global-search-form input { border: 0; flex: 1; min-width: 0; outline: 0; padding: .45rem; }
+.global-search-form button { background: #0f172a; border: 0; border-radius: .65rem; color: #fff; font-weight: 700; padding: .65rem 1rem; }
+
+.search-summary {
+    align-items: center;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: .85rem;
+    color: #1e3a8a;
+    display: flex;
+    gap: .45rem;
+    padding: .85rem 1rem;
+}
+
+.search-result-list a span { display: flex; flex-direction: column; min-width: 0; }
+.search-result-list strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-result-list small { color: #64748b; margin-top: .25rem; }
+
+.dashboard-trend-card { overflow: hidden; }
+.dashboard-trend-total { align-items: end; display: flex; flex-direction: column; }
+.dashboard-trend-total span { color: #64748b; font-size: .72rem; text-transform: uppercase; }
+.dashboard-trend-total strong { color: #1d4ed8; font-size: 1.8rem; }
+
+.dashboard-trend-chart {
+    align-items: stretch;
+    display: grid;
+    gap: .75rem;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    height: 210px;
+}
+
+.dashboard-trend-column {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-width: 0;
+    text-align: center;
+}
+
+.dashboard-trend-value { color: #475569; font-size: .75rem; font-weight: 700; }
+.dashboard-trend-column > div { align-items: end; border-bottom: 1px solid #cbd5e1; display: flex; justify-content: center; min-height: 0; }
+.dashboard-trend-column i { background: linear-gradient(180deg, #38bdf8, #2563eb); border-radius: .5rem .5rem 0 0; display: block; min-height: 6px; width: min(56px, 70%); }
+.dashboard-trend-column small { color: #64748b; padding-top: .5rem; }
+
+@media (max-width: 767.98px) {
+    .report-hero,
+    .search-hero { align-items: stretch; flex-direction: column; }
+    .report-period-badge { min-width: 0; }
+    .global-search-form { min-width: 0; width: 100%; }
+    .dashboard-trend-chart { gap: .35rem; }
+}

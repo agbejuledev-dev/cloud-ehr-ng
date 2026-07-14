@@ -26,6 +26,9 @@
                 <a class="app-nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
                     <i class="bi bi-grid-1x2-fill"></i><span>{{ $navigationRole?->name ?? 'Staff' }} Dashboard</span>
                 </a>
+                <a class="app-nav-link {{ request()->routeIs('search.*') ? 'active' : '' }}" href="{{ route('search.index') }}">
+                    <i class="bi bi-search"></i><span>Global Search</span>
+                </a>
 
                 @can('viewAny', App\Models\Patient::class)
                     <span class="app-nav-label mt-4">Patient records</span>
@@ -77,6 +80,9 @@
 
                 @if ($navigationRoleSlug === 'administrator')
                     <span class="app-nav-label mt-4">Administration</span>
+                    <a class="app-nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}" href="{{ route('reports.index') }}">
+                        <i class="bi bi-bar-chart-line-fill"></i><span>Reports & Exports</span>
+                    </a>
                     <a class="app-nav-link {{ request()->routeIs('health') ? 'active' : '' }}" href="{{ route('health') }}" target="_blank" rel="noopener">
                         <i class="bi bi-activity"></i><span>System Health</span>
                     </a>
@@ -109,6 +115,10 @@
                 </div>
 
                 <div class="d-flex align-items-center gap-3">
+                    <form method="GET" action="{{ route('search.index') }}" class="topbar-search d-none d-xl-flex">
+                        <i class="bi bi-search"></i>
+                        <input name="q" minlength="2" maxlength="100" value="{{ request('q') }}" placeholder="Search records" aria-label="Search hospital records" required>
+                    </form>
                     <span class="secure-session-badge"><i class="bi bi-shield-lock-fill"></i> Secure session</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

@@ -11,6 +11,7 @@ use App\Http\Controllers\ConsultationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiagnosisController;
 use App\Http\Controllers\DrugController;
+use App\Http\Controllers\GlobalSearchController;
 use App\Http\Controllers\LaboratoryResultAttachmentController;
 use App\Http\Controllers\LaboratoryResultController;
 use App\Http\Controllers\LaboratoryTestController;
@@ -21,6 +22,8 @@ use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PatientPassportController;
 use App\Http\Controllers\PrescriptionController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReportExportController;
 use App\Http\Controllers\SystemHealthController;
 use App\Http\Controllers\VitalSignController;
 use Illuminate\Support\Facades\Route;
@@ -57,6 +60,17 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
         Route::get('/dashboard', DashboardController::class)
             ->middleware('permission:dashboard.view')
             ->name('dashboard');
+
+        Route::get('/search', GlobalSearchController::class)
+            ->middleware('throttle:60,1')
+            ->name('search.index');
+
+        Route::get('/reports', ReportController::class)
+            ->middleware('permission:reports.view')
+            ->name('reports.index');
+        Route::get('/reports/export/{report}', ReportExportController::class)
+            ->middleware(['permission:reports.export', 'throttle:10,1'])
+            ->name('reports.export');
 
         Route::get('/profile', [ProfileController::class, 'edit'])
             ->middleware('permission:profile.update')

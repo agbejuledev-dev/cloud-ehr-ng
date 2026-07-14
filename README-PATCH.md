@@ -1,3 +1,5 @@
-# Phase 9 Patch Notes
+# Phase 10 Patch Notes
 
-The `laboratory_tests` and `laboratory_results` tables were created in Phase 2, so this patch does not add a migration. It adds laboratory controllers, Form Requests, policies, workflow services, Blade interfaces, patient and consultation integration, demo laboratory data, private result attachments, audit logging and automated tests.
+Phase 10 adds administrator reporting, audited CSV exports, permission-aware global search and role-specific dashboard trend charts. It does not add a migration because the reporting layer uses the indexed operational tables created in Phase 2.
+
+CSV exports expose public hospital references rather than internal database identifiers, neutralize spreadsheet formula prefixes, use streamed responses and record an audit event before download.

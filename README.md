@@ -1,5 +1,5 @@
-# CloudEHR NG Phase 9 Patch
+# CloudEHR NG Phase 10 Patch
 
-This patch adds secure laboratory requests, sample processing, result entry, private attachments and result verification to the completed Phase 8 project.
+This patch adds operational reports, secure CSV exports, permission-aware global search and seven-day role dashboard charts to the completed Phase 9 project.
 
-Apply it using `apply-phase-9.ps1`. The script copies the Phase 9 files into the Laravel project and does not modify `.env`.
+Apply it using `apply-phase-10.ps1`. The script copies the Phase 10 files into the Laravel project and does not modify `.env` or run destructive database commands.

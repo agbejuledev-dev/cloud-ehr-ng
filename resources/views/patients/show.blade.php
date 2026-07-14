@@ -174,6 +174,29 @@
         </div>
     @endif
 
+    @can('viewAny', App\Models\Prescription::class)
+        <section class="content-card mt-4">
+            <div class="content-card-header">
+                <div><span class="section-kicker">Medication history</span><h2>Recent prescriptions</h2><p>The five most recent medication orders for this patient.</p></div>
+                <a class="btn btn-sm btn-outline-primary" href="{{ route('prescriptions.index', ['q' => $patient->patient_number]) }}">Open prescription queue</a>
+            </div>
+            <div class="diagnosis-list">
+                @forelse($recentPrescriptions as $prescription)
+                    <article class="diagnosis-list-card">
+                        <div class="diagnosis-list-main">
+                            <div class="d-flex flex-wrap gap-2 align-items-center mb-2"><span class="diagnosis-code">{{ $prescription->prescription_number }}</span><span class="prescription-status prescription-status--{{ $prescription->status }}">{{ config('pharmacy.prescription_statuses.'.$prescription->status, ucfirst($prescription->status)) }}</span></div>
+                            <h3>{{ $prescription->drug_name }}</h3>
+                            <p>Dr. {{ $prescription->doctor?->first_name }} {{ $prescription->doctor?->last_name }} · {{ $prescription->prescribed_at->format('d M Y, H:i') }} · {{ $prescription->dosage }} {{ $prescription->frequency }}</p>
+                        </div>
+                        <a class="btn btn-sm btn-outline-primary" href="{{ route('patients.prescriptions.show', [$patient, $prescription]) }}">View prescription</a>
+                    </article>
+                @empty
+                    <div class="empty-state empty-state--compact"><span><i class="bi bi-prescription2"></i></span><h3>No prescriptions recorded</h3></div>
+                @endforelse
+            </div>
+        </section>
+    @endcan
+
     <div class="row g-4 mt-1">
         @foreach ([
             ['Next of kin', $patient->nextOfKin(), 'bi-people-fill'],

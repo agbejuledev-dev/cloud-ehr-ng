@@ -1,0 +1,14 @@
+CloudEHR NG Phase 8 validation checklist
+
+1. php artisan optimize:clear
+2. php artisan db:seed
+3. npm run build
+4. php artisan test
+5. vendor\bin\pint --test
+6. Sign in as doctor and create a prescription from a draft consultation.
+7. Sign in as pharmacist and dispense the prescription.
+8. Confirm the medicine stock quantity decreases exactly once.
+9. Confirm insufficient stock and expired medicine cannot be dispensed.
+10. Confirm nurse access is read-only and records officers cannot access pharmacy workflows.
+11. Confirm numeric prescription and drug IDs return 404 because routes use public ULIDs.
+12. Confirm audit_logs contains prescription.created, prescription.updated, prescription.dispensed, drug.created and drug.updated events.

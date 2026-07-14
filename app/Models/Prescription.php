@@ -24,7 +24,11 @@ class Prescription extends Model
 
     protected function casts(): array
     {
-        return ['prescribed_at' => 'datetime', 'dispensed_at' => 'datetime'];
+        return [
+            'prescribed_at' => 'datetime',
+            'dispensed_at' => 'datetime',
+            'quantity' => 'integer',
+        ];
     }
 
     public function patient(): BelongsTo

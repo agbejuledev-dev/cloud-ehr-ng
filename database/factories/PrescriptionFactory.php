@@ -25,7 +25,7 @@ class PrescriptionFactory extends Factory
             'consultation_id' => Consultation::factory(),
             'doctor_id' => User::factory(),
             'drug_id' => Drug::factory(),
-            'drug_name' => fake()->randomElement(['Paracetamol 500 mg', 'Amoxicillin 500 mg', 'Amlodipine 5 mg']),
+            'drug_name' => 'Paracetamol 500 mg (Tablet)',
             'dosage' => '1 tablet',
             'frequency' => 'Twice daily',
             'duration' => '5 days',
@@ -33,6 +33,9 @@ class PrescriptionFactory extends Factory
             'quantity' => 10,
             'status' => 'pending',
             'prescribed_at' => now(),
+            'dispensed_by' => null,
+            'dispensed_at' => null,
+            'dispensing_notes' => null,
         ];
     }
 }

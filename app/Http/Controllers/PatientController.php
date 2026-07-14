@@ -10,6 +10,7 @@ use App\Models\Appointment;
 use App\Models\Consultation;
 use App\Models\Diagnosis;
 use App\Models\Patient;
+use App\Models\Prescription;
 use App\Services\AuditLogger;
 use App\Services\Patient\PatientRecordService;
 use Illuminate\Http\RedirectResponse;
@@ -140,6 +141,19 @@ class PatientController extends Controller
                 ->get();
         }
 
+        $recentPrescriptions = collect();
+        if (Gate::allows('viewAny', Prescription::class)) {
+            $recentPrescriptions = $patient->prescriptions()
+                ->with([
+                    'doctor:id,public_id,first_name,last_name,staff_id',
+                    'drug:id,public_id,generic_name,strength,dosage_form,stock_quantity,unit',
+                    'dispenser:id,public_id,first_name,last_name,staff_id',
+                ])
+                ->latest('prescribed_at')
+                ->limit(5)
+                ->get();
+        }
+
         $auditLogger->record(
             request: $request,
             event: 'patient',
@@ -154,6 +168,7 @@ class PatientController extends Controller
             'recentAppointments',
             'recentConsultations',
             'recentDiagnoses',
+            'recentPrescriptions',
         ));
     }
 

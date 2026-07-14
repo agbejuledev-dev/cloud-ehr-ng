@@ -51,6 +51,23 @@
                     @endcan
                 @endcan
 
+                @can('viewAny', App\Models\Prescription::class)
+                    <span class="app-nav-label mt-4">Pharmacy</span>
+                    <a class="app-nav-link {{ request()->routeIs('prescriptions.*', 'patients.prescriptions.*', 'patients.consultations.prescriptions.*') ? 'active' : '' }}" href="{{ route('prescriptions.index') }}">
+                        <i class="bi bi-prescription2"></i><span>Prescriptions</span>
+                    </a>
+                    @can('viewAny', App\Models\Drug::class)
+                        <a class="app-nav-link {{ request()->routeIs('drugs.*') ? 'active' : '' }}" href="{{ route('drugs.index') }}">
+                            <i class="bi bi-capsule-pill"></i><span>Drug Inventory</span>
+                        </a>
+                    @endcan
+                @elsecan('viewAny', App\Models\Drug::class)
+                    <span class="app-nav-label mt-4">Pharmacy</span>
+                    <a class="app-nav-link {{ request()->routeIs('drugs.*') ? 'active' : '' }}" href="{{ route('drugs.index') }}">
+                        <i class="bi bi-capsule-pill"></i><span>Drug Inventory</span>
+                    </a>
+                @endcan
+
                 @if ($navigationRoleSlug === 'administrator')
                     <span class="app-nav-label mt-4">Administration</span>
                     <a class="app-nav-link {{ request()->routeIs('health') ? 'active' : '' }}" href="{{ route('health') }}" target="_blank" rel="noopener">

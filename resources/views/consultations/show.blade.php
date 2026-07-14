@@ -24,6 +24,11 @@
                     <i class="bi bi-clipboard2-check-fill me-1"></i> Add diagnosis
                 </a>
             @endcan
+            @can('create', [App\Models\Prescription::class, $consultation])
+                <a class="btn btn-light" href="{{ route('patients.consultations.prescriptions.create', [$patient, $consultation]) }}">
+                    <i class="bi bi-prescription2 me-1"></i> Add prescription
+                </a>
+            @endcan
             @can('update', $consultation)
                 <a class="btn btn-outline-light" href="{{ route('patients.consultations.edit', [$patient, $consultation]) }}">
                     <i class="bi bi-pencil-fill me-1"></i> Edit draft
@@ -113,4 +118,44 @@
             </div>
         </section>
     @endcan
+
+    @can('viewAny', App\Models\Prescription::class)
+        <section class="content-card mt-4">
+            <div class="content-card-header">
+                <div>
+                    <span class="section-kicker">Medication plan</span>
+                    <h2>Prescriptions</h2>
+                    <p>{{ $consultation->prescriptions->count() }} medication order(s) linked to this consultation.</p>
+                </div>
+                @can('create', [App\Models\Prescription::class, $consultation])
+                    <a class="btn btn-sm btn-primary" href="{{ route('patients.consultations.prescriptions.create', [$patient, $consultation]) }}">
+                        <i class="bi bi-plus-lg me-1"></i> Add prescription
+                    </a>
+                @endcan
+            </div>
+            <div class="diagnosis-list">
+                @forelse($consultation->prescriptions as $prescription)
+                    <article class="diagnosis-list-card">
+                        <div class="diagnosis-list-main">
+                            <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                                <span class="diagnosis-code">{{ $prescription->prescription_number }}</span>
+                                <span class="prescription-status prescription-status--{{ $prescription->status }}">{{ config('pharmacy.prescription_statuses.'.$prescription->status, ucfirst($prescription->status)) }}</span>
+                            </div>
+                            <h3>{{ $prescription->drug_name }}</h3>
+                            <p>{{ $prescription->dosage }} · {{ $prescription->frequency }} · {{ $prescription->duration }} · Qty {{ $prescription->quantity ?? '—' }}</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a class="btn btn-sm btn-outline-primary" href="{{ route('patients.prescriptions.show', [$patient, $prescription]) }}">View</a>
+                            @can('update', $prescription)
+                                <a class="btn btn-sm btn-outline-secondary" href="{{ route('patients.prescriptions.edit', [$patient, $prescription]) }}">Edit</a>
+                            @endcan
+                        </div>
+                    </article>
+                @empty
+                    <div class="empty-state empty-state--compact"><span><i class="bi bi-prescription2"></i></span><h3>No prescription recorded</h3><p>A medication order can be added while this consultation remains in draft.</p></div>
+                @endforelse
+            </div>
+        </section>
+    @endcan
+
 @endsection

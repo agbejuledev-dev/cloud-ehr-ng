@@ -1993,3 +1993,134 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+// Phase 8: prescriptions and pharmacy workflow
+.prescription-hero {
+    align-items: center;
+    background: linear-gradient(135deg, #0f766e, #0f4c5c);
+    border-radius: 1.25rem;
+    color: #fff;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: space-between;
+    padding: 1.75rem;
+}
+
+.prescription-hero h2 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    margin: .75rem 0 .35rem;
+}
+
+.prescription-hero p {
+    color: rgba(255, 255, 255, .82);
+    margin: 0;
+}
+
+.prescription-form-card {
+    margin: 0 auto;
+    max-width: 980px;
+}
+
+.prescription-status {
+    border-radius: 999px;
+    display: inline-flex;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .035em;
+    padding: .35rem .65rem;
+    text-transform: uppercase;
+}
+
+.prescription-status--pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.prescription-status--dispensed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.prescription-status--cancelled {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.inventory-stat {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: .9rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 1rem;
+}
+
+.inventory-stat span,
+.inventory-stock-display span {
+    color: #64748b;
+    font-size: .78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.inventory-stat strong {
+    color: #0f172a;
+    font-size: 1rem;
+    margin-top: .35rem;
+}
+
+.dispense-card {
+    border-left: .3rem solid #16a34a;
+}
+
+.stock-badge {
+    border-radius: 999px;
+    display: inline-flex;
+    font-size: .78rem;
+    font-weight: 800;
+    padding: .35rem .65rem;
+}
+
+.stock-badge--ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.stock-badge--low {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.inventory-stock-display {
+    align-items: center;
+    background: #ecfdf5;
+    border-radius: 1rem;
+    color: #047857;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.inventory-stock-display strong {
+    font-size: 3rem;
+    line-height: 1;
+    margin: .5rem 0;
+}
+
+.inventory-stock-display small {
+    font-weight: 700;
+}
+
+.inventory-stock-display--low {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+@media (max-width: 767.98px) {
+    .prescription-hero {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}

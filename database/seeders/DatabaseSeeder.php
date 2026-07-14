@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
                 ClinicalDemoSeeder::class,
                 AppointmentConsultationDemoSeeder::class,
                 DiagnosisDemoSeeder::class,
+                PharmacyDemoSeeder::class,
             ]);
         }
     }

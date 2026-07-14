@@ -140,6 +140,11 @@ class User extends Authenticatable
         return $this->hasMany(Prescription::class, 'doctor_id');
     }
 
+    public function dispensedPrescriptions(): HasMany
+    {
+        return $this->hasMany(Prescription::class, 'dispensed_by');
+    }
+
     public function recordedVitalSigns(): HasMany
     {
         return $this->hasMany(VitalSign::class, 'recorded_by');

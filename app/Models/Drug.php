@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Models\Concerns\HasPublicUlid;
 use Database\Factories\DrugFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -23,9 +24,30 @@ class Drug extends Model
         'created_by', 'updated_by',
     ];
 
+    protected $appends = ['display_name', 'is_low_stock', 'is_expired'];
+
     protected function casts(): array
     {
         return ['expiry_date' => 'date'];
+    }
+
+    protected function displayName(): Attribute
+    {
+        return Attribute::get(fn (): string => trim(implode(' ', array_filter([
+            $this->generic_name,
+            $this->strength,
+            $this->dosage_form ? '('.$this->dosage_form.')' : null,
+        ]))));
+    }
+
+    protected function isLowStock(): Attribute
+    {
+        return Attribute::get(fn (): bool => $this->stock_quantity <= $this->reorder_level);
+    }
+
+    protected function isExpired(): Attribute
+    {
+        return Attribute::get(fn (): bool => $this->expiry_date?->lt(today()) === true);
     }
 
     public function creator(): BelongsTo

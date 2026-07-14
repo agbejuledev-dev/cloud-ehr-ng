@@ -79,6 +79,13 @@ class ConsultationController extends Controller
             'diagnoses' => fn ($query) => $query
                 ->with('doctor:id,public_id,first_name,last_name,staff_id')
                 ->latest('diagnosed_at'),
+            'prescriptions' => fn ($query) => $query
+                ->with([
+                    'doctor:id,public_id,first_name,last_name,staff_id',
+                    'drug:id,public_id,generic_name,strength,dosage_form,stock_quantity,unit,status,expiry_date',
+                    'dispenser:id,public_id,first_name,last_name,staff_id',
+                ])
+                ->latest('prescribed_at'),
         ]);
 
         $auditLogger->record(

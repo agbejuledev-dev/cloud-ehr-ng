@@ -10,11 +10,13 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\ConsultationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiagnosisController;
+use App\Http\Controllers\DrugController;
 use App\Http\Controllers\MedicalHistoryController;
 use App\Http\Controllers\NursingNoteController;
 use App\Http\Controllers\PatientClinicalRecordController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PatientPassportController;
+use App\Http\Controllers\PrescriptionController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SystemHealthController;
 use App\Http\Controllers\VitalSignController;
@@ -69,6 +71,15 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
         Route::patch('/appointments/{appointment}/check-in', [AppointmentController::class, 'checkIn'])->name('appointments.check-in');
         Route::patch('/appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])->name('appointments.cancel');
 
+        Route::get('/prescriptions', [PrescriptionController::class, 'index'])->name('prescriptions.index');
+
+        Route::get('/pharmacy/drugs', [DrugController::class, 'index'])->name('drugs.index');
+        Route::get('/pharmacy/drugs/create', [DrugController::class, 'create'])->name('drugs.create');
+        Route::post('/pharmacy/drugs', [DrugController::class, 'store'])->name('drugs.store');
+        Route::get('/pharmacy/drugs/{drug}', [DrugController::class, 'show'])->name('drugs.show');
+        Route::get('/pharmacy/drugs/{drug}/edit', [DrugController::class, 'edit'])->name('drugs.edit');
+        Route::put('/pharmacy/drugs/{drug}', [DrugController::class, 'update'])->name('drugs.update');
+
         Route::get('/patients', [PatientController::class, 'index'])->name('patients.index');
         Route::get('/patients/create', [PatientController::class, 'create'])->name('patients.create');
         Route::post('/patients', [PatientController::class, 'store'])->name('patients.store');
@@ -111,6 +122,19 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
             ->name('patients.diagnoses.edit');
         Route::put('/patients/{patient}/diagnoses/{diagnosis}', [DiagnosisController::class, 'update'])
             ->name('patients.diagnoses.update');
+
+        Route::get('/patients/{patient}/consultations/{consultation}/prescriptions/create', [PrescriptionController::class, 'create'])
+            ->name('patients.consultations.prescriptions.create');
+        Route::post('/patients/{patient}/consultations/{consultation}/prescriptions', [PrescriptionController::class, 'store'])
+            ->name('patients.consultations.prescriptions.store');
+        Route::get('/patients/{patient}/prescriptions/{prescription}', [PrescriptionController::class, 'show'])
+            ->name('patients.prescriptions.show');
+        Route::get('/patients/{patient}/prescriptions/{prescription}/edit', [PrescriptionController::class, 'edit'])
+            ->name('patients.prescriptions.edit');
+        Route::put('/patients/{patient}/prescriptions/{prescription}', [PrescriptionController::class, 'update'])
+            ->name('patients.prescriptions.update');
+        Route::patch('/patients/{patient}/prescriptions/{prescription}/dispense', [PrescriptionController::class, 'dispense'])
+            ->name('patients.prescriptions.dispense');
 
         Route::get('/patients/{patient}', [PatientController::class, 'show'])->name('patients.show');
         Route::get('/patients/{patient}/edit', [PatientController::class, 'edit'])->name('patients.edit');

@@ -25,6 +25,7 @@ class RolePermissionSeeder extends Seeder
                 ['name' => 'View reports', 'slug' => 'reports.view', 'group' => 'reports'],
                 ['name' => 'Export reports', 'slug' => 'reports.export', 'group' => 'reports'],
                 ['name' => 'View audit logs', 'slug' => 'audit_logs.view', 'group' => 'audit'],
+                ['name' => 'Export audit logs', 'slug' => 'audit_logs.export', 'group' => 'audit'],
                 ['name' => 'Manage backups', 'slug' => 'backups.manage', 'group' => 'backups'],
                 ['name' => 'View patients', 'slug' => 'patients.view', 'group' => 'patients'],
                 ['name' => 'Register patients', 'slug' => 'patients.create', 'group' => 'patients'],

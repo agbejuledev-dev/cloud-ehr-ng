@@ -1,5 +1,5 @@
-# CloudEHR NG Phase 10 Patch
+# CloudEHR NG — Phase 11
 
-This patch adds operational reports, secure CSV exports, permission-aware global search and seven-day role dashboard charts to the completed Phase 9 project.
+This package adds audit-trail governance and activity monitoring to the Phase 10 CloudEHR NG project.
 
-Apply it using `apply-phase-10.ps1`. The script copies the Phase 10 files into the Laravel project and does not modify `.env` or run destructive database commands.
+Run `apply-phase-11.ps1` and then follow the validation sequence shown in `PHASE-11-VALIDATION.txt`.

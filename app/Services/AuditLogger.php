@@ -6,11 +6,14 @@ namespace App\Services;
 
 use App\Models\AuditLog;
 use App\Models\User;
+use App\Services\Audit\AuditValueSanitizer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 
 final class AuditLogger
 {
+    public function __construct(private readonly AuditValueSanitizer $sanitizer) {}
+
     public function record(
         Request $request,
         string $event,
@@ -30,8 +33,8 @@ final class AuditLogger
             'subject_id' => $subject?->getKey(),
             'subject_public_id' => $subject?->getAttribute('public_id'),
             'description' => $description,
-            'old_values' => $oldValues,
-            'new_values' => $newValues,
+            'old_values' => $this->sanitizer->sanitize($oldValues),
+            'new_values' => $this->sanitizer->sanitize($newValues),
             'ip_address' => $request->ip(),
             'user_agent' => $request->userAgent(),
             'browser' => $this->browserName($request->userAgent()),

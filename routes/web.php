@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\AuditLogController;
+use App\Http\Controllers\AuditLogExportController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordChangeController;
@@ -71,6 +73,16 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
         Route::get('/reports/export/{report}', ReportExportController::class)
             ->middleware(['permission:reports.export', 'throttle:10,1'])
             ->name('reports.export');
+
+        Route::get('/audit-logs', [AuditLogController::class, 'index'])
+            ->middleware(['permission:audit_logs.view', 'throttle:60,1'])
+            ->name('audit-logs.index');
+        Route::get('/audit-logs/export', AuditLogExportController::class)
+            ->middleware(['permission:audit_logs.export', 'throttle:10,1'])
+            ->name('audit-logs.export');
+        Route::get('/audit-logs/{auditLog}', [AuditLogController::class, 'show'])
+            ->middleware('permission:audit_logs.view')
+            ->name('audit-logs.show');
 
         Route::get('/profile', [ProfileController::class, 'edit'])
             ->middleware('permission:profile.update')

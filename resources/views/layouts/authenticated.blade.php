@@ -83,6 +83,9 @@
                     <a class="app-nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}" href="{{ route('reports.index') }}">
                         <i class="bi bi-bar-chart-line-fill"></i><span>Reports & Exports</span>
                     </a>
+                    <a class="app-nav-link {{ request()->routeIs('audit-logs.*') ? 'active' : '' }}" href="{{ route('audit-logs.index') }}">
+                        <i class="bi bi-shield-check"></i><span>Audit & Activity</span>
+                    </a>
                     <a class="app-nav-link {{ request()->routeIs('health') ? 'active' : '' }}" href="{{ route('health') }}" target="_blank" rel="noopener">
                         <i class="bi bi-activity"></i><span>System Health</span>
                     </a>

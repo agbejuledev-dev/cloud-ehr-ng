@@ -1,0 +1,16 @@
+Phase 11 validation target
+
+php artisan optimize:clear
+php artisan db:seed
+npm run build
+php artisan test
+vendor\bin\pint --test
+
+Expected new coverage:
+- administrator audit monitoring and filtering
+- non-administrator authorization denial
+- ULID route-key enforcement
+- recursive sensitive-value redaction
+- secure and audited CSV export
+- append-only model enforcement
+- maximum audit period validation

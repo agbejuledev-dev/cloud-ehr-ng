@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Models\Concerns\HasPublicUlid;
 use Database\Factories\LaboratoryTestFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,7 +26,11 @@ class LaboratoryTest extends Model
 
     protected function casts(): array
     {
-        return ['requested_at' => 'datetime', 'sample_collected_at' => 'datetime', 'completed_at' => 'datetime'];
+        return [
+            'requested_at' => 'datetime',
+            'sample_collected_at' => 'datetime',
+            'completed_at' => 'datetime',
+        ];
     }
 
     public function patient(): BelongsTo
@@ -51,5 +56,11 @@ class LaboratoryTest extends Model
     public function result(): HasOne
     {
         return $this->hasOne(LaboratoryResult::class);
+    }
+
+    /** @param Builder<LaboratoryTest> $query */
+    public function scopeOpen(Builder $query): void
+    {
+        $query->whereNotIn('status', ['completed', 'cancelled']);
     }
 }

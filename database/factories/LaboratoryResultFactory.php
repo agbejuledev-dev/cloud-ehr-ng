@@ -17,13 +17,13 @@ class LaboratoryResultFactory extends Factory
     public function definition(): array
     {
         return [
-            'laboratory_test_id' => LaboratoryTest::factory(),
+            'laboratory_test_id' => LaboratoryTest::factory()->state(['status' => 'processing']),
             'result_summary' => fake()->paragraph(),
-            'result_data' => ['value' => fake()->randomFloat(2, 1, 20), 'unit' => 'mg/dL'],
+            'result_data' => [['parameter' => 'Value', 'value' => (string) fake()->randomFloat(2, 1, 20), 'unit' => 'mg/dL', 'reference' => 'Laboratory-specific']],
             'reference_range' => 'Laboratory-specific reference range',
             'interpretation' => fake()->sentence(),
             'entered_by' => User::factory(),
-            'status' => 'completed',
+            'status' => 'draft',
             'result_date' => now(),
         ];
     }

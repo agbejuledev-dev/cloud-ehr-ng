@@ -145,6 +145,26 @@ class User extends Authenticatable
         return $this->hasMany(Prescription::class, 'dispensed_by');
     }
 
+    public function requestedLaboratoryTests(): HasMany
+    {
+        return $this->hasMany(LaboratoryTest::class, 'requested_by');
+    }
+
+    public function assignedLaboratoryTests(): HasMany
+    {
+        return $this->hasMany(LaboratoryTest::class, 'assigned_to');
+    }
+
+    public function enteredLaboratoryResults(): HasMany
+    {
+        return $this->hasMany(LaboratoryResult::class, 'entered_by');
+    }
+
+    public function verifiedLaboratoryResults(): HasMany
+    {
+        return $this->hasMany(LaboratoryResult::class, 'verified_by');
+    }
+
     public function recordedVitalSigns(): HasMany
     {
         return $this->hasMany(VitalSign::class, 'recorded_by');

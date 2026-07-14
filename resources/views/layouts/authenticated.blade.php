@@ -51,6 +51,13 @@
                     @endcan
                 @endcan
 
+                @can('viewAny', App\Models\LaboratoryTest::class)
+                    <span class="app-nav-label mt-4">Laboratory</span>
+                    <a class="app-nav-link {{ request()->routeIs('laboratory.*', 'patients.consultations.laboratory-tests.*') ? 'active' : '' }}" href="{{ route('laboratory.index') }}">
+                        <i class="bi bi-clipboard2-pulse-fill"></i><span>Laboratory Queue</span>
+                    </a>
+                @endcan
+
                 @can('viewAny', App\Models\Prescription::class)
                     <span class="app-nav-label mt-4">Pharmacy</span>
                     <a class="app-nav-link {{ request()->routeIs('prescriptions.*', 'patients.prescriptions.*', 'patients.consultations.prescriptions.*') ? 'active' : '' }}" href="{{ route('prescriptions.index') }}">

@@ -79,6 +79,9 @@ class ConsultationController extends Controller
             'diagnoses' => fn ($query) => $query
                 ->with('doctor:id,public_id,first_name,last_name,staff_id')
                 ->latest('diagnosed_at'),
+            'laboratoryTests' => fn ($query) => $query
+                ->with(['requester:id,public_id,first_name,last_name,staff_id', 'assignee:id,public_id,first_name,last_name,staff_id', 'result:id,public_id,laboratory_test_id,status,result_date,verified_at'])
+                ->latest('requested_at'),
             'prescriptions' => fn ($query) => $query
                 ->with([
                     'doctor:id,public_id,first_name,last_name,staff_id',

@@ -9,6 +9,7 @@ use App\Http\Requests\UpdatePatientRequest;
 use App\Models\Appointment;
 use App\Models\Consultation;
 use App\Models\Diagnosis;
+use App\Models\LaboratoryTest;
 use App\Models\Patient;
 use App\Models\Prescription;
 use App\Services\AuditLogger;
@@ -154,6 +155,19 @@ class PatientController extends Controller
                 ->get();
         }
 
+        $recentLaboratoryTests = collect();
+        if (Gate::allows('viewAny', LaboratoryTest::class)) {
+            $recentLaboratoryTests = $patient->laboratoryTests()
+                ->with([
+                    'requester:id,public_id,first_name,last_name,staff_id',
+                    'assignee:id,public_id,first_name,last_name,staff_id',
+                    'result:id,public_id,laboratory_test_id,status,result_date,verified_at',
+                ])
+                ->latest('requested_at')
+                ->limit(5)
+                ->get();
+        }
+
         $auditLogger->record(
             request: $request,
             event: 'patient',
@@ -169,6 +183,7 @@ class PatientController extends Controller
             'recentConsultations',
             'recentDiagnoses',
             'recentPrescriptions',
+            'recentLaboratoryTests',
         ));
     }
 

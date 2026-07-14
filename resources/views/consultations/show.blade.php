@@ -24,6 +24,11 @@
                     <i class="bi bi-clipboard2-check-fill me-1"></i> Add diagnosis
                 </a>
             @endcan
+            @can('create', [App\Models\LaboratoryTest::class, $consultation])
+                <a class="btn btn-light" href="{{ route('patients.consultations.laboratory-tests.create', [$patient, $consultation]) }}">
+                    <i class="bi bi-clipboard2-pulse-fill me-1"></i> Request laboratory test
+                </a>
+            @endcan
             @can('create', [App\Models\Prescription::class, $consultation])
                 <a class="btn btn-light" href="{{ route('patients.consultations.prescriptions.create', [$patient, $consultation]) }}">
                     <i class="bi bi-prescription2 me-1"></i> Add prescription
@@ -119,6 +124,14 @@
         </section>
     @endcan
 
+
+    @can('viewAny', App\Models\LaboratoryTest::class)
+        <section class="content-card mt-4">
+            <div class="content-card-header"><div><span class="section-kicker">Diagnostic investigations</span><h2>Laboratory requests</h2><p>{{ $consultation->laboratoryTests->count() }} request(s) linked to this consultation.</p></div>@can('create', [App\Models\LaboratoryTest::class, $consultation])<a class="btn btn-sm btn-primary" href="{{ route('patients.consultations.laboratory-tests.create', [$patient, $consultation]) }}"><i class="bi bi-plus-lg me-1"></i> Request test</a>@endcan</div>
+            <div class="diagnosis-list">@forelse($consultation->laboratoryTests as $test)<article class="diagnosis-list-card"><div class="diagnosis-list-main"><div class="d-flex flex-wrap gap-2 align-items-center mb-2"><span class="diagnosis-code">{{ $test->request_number }}</span><span class="laboratory-priority laboratory-priority--{{ $test->priority }}">{{ config('laboratory.priorities.'.$test->priority, ucfirst($test->priority)) }}</span><span class="laboratory-status laboratory-status--{{ $test->status }}">{{ config('laboratory.statuses.'.$test->status, ucfirst($test->status)) }}</span></div><h3>{{ $test->test_name }}</h3><p>{{ $test->requested_at->format('d M Y, H:i') }} · {{ config('laboratory.specimen_types.'.$test->specimen_type, ucfirst($test->specimen_type)) }}</p></div><a class="btn btn-sm btn-outline-primary" href="{{ route('laboratory.show',$test) }}">Open</a></article>@empty<div class="empty-state empty-state--compact"><span><i class="bi bi-clipboard2-x"></i></span><h3>No laboratory request recorded</h3><p>A request can be added while this consultation remains in draft.</p></div>@endforelse</div>
+        </section>
+    @endcan
+
     @can('viewAny', App\Models\Prescription::class)
         <section class="content-card mt-4">
             <div class="content-card-header">
@@ -127,7 +140,12 @@
                     <h2>Prescriptions</h2>
                     <p>{{ $consultation->prescriptions->count() }} medication order(s) linked to this consultation.</p>
                 </div>
-                @can('create', [App\Models\Prescription::class, $consultation])
+                @can('create', [App\Models\LaboratoryTest::class, $consultation])
+                <a class="btn btn-light" href="{{ route('patients.consultations.laboratory-tests.create', [$patient, $consultation]) }}">
+                    <i class="bi bi-clipboard2-pulse-fill me-1"></i> Request laboratory test
+                </a>
+            @endcan
+            @can('create', [App\Models\Prescription::class, $consultation])
                     <a class="btn btn-sm btn-primary" href="{{ route('patients.consultations.prescriptions.create', [$patient, $consultation]) }}">
                         <i class="bi bi-plus-lg me-1"></i> Add prescription
                     </a>

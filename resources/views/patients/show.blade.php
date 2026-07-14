@@ -197,6 +197,14 @@
         </section>
     @endcan
 
+
+    @can('viewAny', App\Models\LaboratoryTest::class)
+        <section class="content-card mt-4">
+            <div class="content-card-header"><div><span class="section-kicker">Diagnostic history</span><h2>Recent laboratory requests</h2><p>The five most recent investigations for this patient.</p></div><a class="btn btn-sm btn-outline-primary" href="{{ route('laboratory.index', ['q' => $patient->patient_number]) }}">Open laboratory queue</a></div>
+            <div class="diagnosis-list">@forelse($recentLaboratoryTests as $test)<article class="diagnosis-list-card"><div class="diagnosis-list-main"><div class="d-flex flex-wrap gap-2 align-items-center mb-2"><span class="diagnosis-code">{{ $test->request_number }}</span><span class="laboratory-status laboratory-status--{{ $test->status }}">{{ config('laboratory.statuses.'.$test->status, ucfirst($test->status)) }}</span></div><h3>{{ $test->test_name }}</h3><p>{{ $test->requested_at->format('d M Y, H:i') }} · {{ config('laboratory.priorities.'.$test->priority, ucfirst($test->priority)) }}</p></div><a class="btn btn-sm btn-outline-primary" href="{{ route('laboratory.show',$test) }}">View request</a></article>@empty<div class="empty-state empty-state--compact"><span><i class="bi bi-clipboard2-x"></i></span><h3>No laboratory requests recorded</h3></div>@endforelse</div>
+        </section>
+    @endcan
+
     <div class="row g-4 mt-1">
         @foreach ([
             ['Next of kin', $patient->nextOfKin(), 'bi-people-fill'],

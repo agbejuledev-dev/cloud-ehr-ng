@@ -11,6 +11,9 @@ use App\Http\Controllers\ConsultationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiagnosisController;
 use App\Http\Controllers\DrugController;
+use App\Http\Controllers\LaboratoryResultAttachmentController;
+use App\Http\Controllers\LaboratoryResultController;
+use App\Http\Controllers\LaboratoryTestController;
 use App\Http\Controllers\MedicalHistoryController;
 use App\Http\Controllers\NursingNoteController;
 use App\Http\Controllers\PatientClinicalRecordController;
@@ -73,6 +76,19 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
 
         Route::get('/prescriptions', [PrescriptionController::class, 'index'])->name('prescriptions.index');
 
+        Route::get('/laboratory', [LaboratoryTestController::class, 'index'])->name('laboratory.index');
+        Route::get('/laboratory/{laboratoryTest}', [LaboratoryTestController::class, 'show'])->name('laboratory.show');
+        Route::get('/laboratory/{laboratoryTest}/edit', [LaboratoryTestController::class, 'edit'])->name('laboratory.edit');
+        Route::put('/laboratory/{laboratoryTest}', [LaboratoryTestController::class, 'update'])->name('laboratory.update');
+        Route::patch('/laboratory/{laboratoryTest}/collect-sample', [LaboratoryTestController::class, 'collectSample'])->name('laboratory.collect-sample');
+        Route::patch('/laboratory/{laboratoryTest}/begin-processing', [LaboratoryTestController::class, 'beginProcessing'])->name('laboratory.begin-processing');
+        Route::patch('/laboratory/{laboratoryTest}/cancel', [LaboratoryTestController::class, 'cancel'])->name('laboratory.cancel');
+        Route::post('/laboratory/{laboratoryTest}/result', [LaboratoryResultController::class, 'store'])->name('laboratory.results.store');
+        Route::patch('/laboratory/{laboratoryTest}/result/{laboratoryResult}/verify', [LaboratoryResultController::class, 'verify'])->name('laboratory.results.verify');
+        Route::get('/laboratory-results/{laboratoryResult}/attachment', LaboratoryResultAttachmentController::class)
+            ->middleware('throttle:60,1')
+            ->name('laboratory.results.attachment');
+
         Route::get('/pharmacy/drugs', [DrugController::class, 'index'])->name('drugs.index');
         Route::get('/pharmacy/drugs/create', [DrugController::class, 'create'])->name('drugs.create');
         Route::post('/pharmacy/drugs', [DrugController::class, 'store'])->name('drugs.store');
@@ -122,6 +138,11 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
             ->name('patients.diagnoses.edit');
         Route::put('/patients/{patient}/diagnoses/{diagnosis}', [DiagnosisController::class, 'update'])
             ->name('patients.diagnoses.update');
+
+        Route::get('/patients/{patient}/consultations/{consultation}/laboratory-tests/create', [LaboratoryTestController::class, 'create'])
+            ->name('patients.consultations.laboratory-tests.create');
+        Route::post('/patients/{patient}/consultations/{consultation}/laboratory-tests', [LaboratoryTestController::class, 'store'])
+            ->name('patients.consultations.laboratory-tests.store');
 
         Route::get('/patients/{patient}/consultations/{consultation}/prescriptions/create', [PrescriptionController::class, 'create'])
             ->name('patients.consultations.prescriptions.create');

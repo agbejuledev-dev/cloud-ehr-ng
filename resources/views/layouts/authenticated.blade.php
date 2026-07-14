@@ -39,6 +39,18 @@
                     @endcan
                 @endcan
 
+                @can('viewAny', App\Models\Appointment::class)
+                    <span class="app-nav-label mt-4">Care coordination</span>
+                    <a class="app-nav-link {{ request()->routeIs('appointments.index', 'appointments.show', 'appointments.edit') ? 'active' : '' }}" href="{{ route('appointments.index') }}">
+                        <i class="bi bi-calendar2-week-fill"></i><span>Appointments</span>
+                    </a>
+                    @can('create', App\Models\Appointment::class)
+                        <a class="app-nav-link {{ request()->routeIs('appointments.create') ? 'active' : '' }}" href="{{ route('appointments.create') }}">
+                            <i class="bi bi-calendar-plus-fill"></i><span>Schedule Appointment</span>
+                        </a>
+                    @endcan
+                @endcan
+
                 @if ($navigationRoleSlug === 'administrator')
                     <span class="app-nav-label mt-4">Administration</span>
                     <a class="app-nav-link {{ request()->routeIs('health') ? 'active' : '' }}" href="{{ route('health') }}" target="_blank" rel="noopener">

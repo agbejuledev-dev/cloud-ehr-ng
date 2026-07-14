@@ -6,6 +6,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePatientRequest;
 use App\Http\Requests\UpdatePatientRequest;
+use App\Models\Appointment;
+use App\Models\Consultation;
 use App\Models\Patient;
 use App\Services\AuditLogger;
 use App\Services\Patient\PatientRecordService;
@@ -97,6 +99,34 @@ class PatientController extends Controller
             'laboratoryTests',
         ]);
 
+        $recentAppointments = collect();
+        if (Gate::allows('viewAny', Appointment::class)) {
+            $recentAppointments = $patient->appointments()
+                ->with([
+                    'assignedDoctor:id,public_id,first_name,last_name,staff_id',
+                    'department:id,public_id,name,code',
+                ])
+                ->when(
+                    $request->user()->hasRole('doctor') && ! $request->user()->hasRole('administrator'),
+                    fn ($query) => $query->where('assigned_doctor_id', $request->user()->getKey()),
+                )
+                ->latest('scheduled_at')
+                ->limit(5)
+                ->get();
+        }
+
+        $recentConsultations = collect();
+        if (Gate::allows('viewAny', Consultation::class)) {
+            $recentConsultations = $patient->consultations()
+                ->with([
+                    'doctor:id,public_id,first_name,last_name,staff_id',
+                    'appointment:id,public_id,appointment_number',
+                ])
+                ->latest('consulted_at')
+                ->limit(5)
+                ->get();
+        }
+
         $auditLogger->record(
             request: $request,
             event: 'patient',
@@ -106,7 +136,7 @@ class PatientController extends Controller
             description: 'Viewed patient record '.$patient->patient_number.'.',
         );
 
-        return view('patients.show', compact('patient'));
+        return view('patients.show', compact('patient', 'recentAppointments', 'recentConsultations'));
     }
 
     public function edit(Patient $patient): View

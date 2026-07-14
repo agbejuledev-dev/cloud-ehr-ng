@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordChangeController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\ConsultationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MedicalHistoryController;
 use App\Http\Controllers\NursingNoteController;
@@ -57,6 +59,15 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
             ->middleware('permission:profile.update')
             ->name('profile.update');
 
+        Route::get('/appointments', [AppointmentController::class, 'index'])->name('appointments.index');
+        Route::get('/appointments/create', [AppointmentController::class, 'create'])->name('appointments.create');
+        Route::post('/appointments', [AppointmentController::class, 'store'])->name('appointments.store');
+        Route::get('/appointments/{appointment}', [AppointmentController::class, 'show'])->name('appointments.show');
+        Route::get('/appointments/{appointment}/edit', [AppointmentController::class, 'edit'])->name('appointments.edit');
+        Route::put('/appointments/{appointment}', [AppointmentController::class, 'update'])->name('appointments.update');
+        Route::patch('/appointments/{appointment}/check-in', [AppointmentController::class, 'checkIn'])->name('appointments.check-in');
+        Route::patch('/appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])->name('appointments.cancel');
+
         Route::get('/patients', [PatientController::class, 'index'])->name('patients.index');
         Route::get('/patients/create', [PatientController::class, 'create'])->name('patients.create');
         Route::post('/patients', [PatientController::class, 'store'])->name('patients.store');
@@ -75,6 +86,19 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
             ->name('patients.nursing-notes.store');
         Route::put('/patients/{patient}/nursing-notes/{nursingNote}', [NursingNoteController::class, 'update'])
             ->name('patients.nursing-notes.update');
+
+        Route::get('/patients/{patient}/consultations/create', [ConsultationController::class, 'create'])
+            ->name('patients.consultations.create');
+        Route::post('/patients/{patient}/consultations', [ConsultationController::class, 'store'])
+            ->name('patients.consultations.store');
+        Route::get('/patients/{patient}/consultations/{consultation}', [ConsultationController::class, 'show'])
+            ->name('patients.consultations.show');
+        Route::get('/patients/{patient}/consultations/{consultation}/edit', [ConsultationController::class, 'edit'])
+            ->name('patients.consultations.edit');
+        Route::put('/patients/{patient}/consultations/{consultation}', [ConsultationController::class, 'update'])
+            ->name('patients.consultations.update');
+        Route::patch('/patients/{patient}/consultations/{consultation}/sign', [ConsultationController::class, 'sign'])
+            ->name('patients.consultations.sign');
 
         Route::get('/patients/{patient}', [PatientController::class, 'show'])->name('patients.show');
         Route::get('/patients/{patient}/edit', [PatientController::class, 'edit'])->name('patients.edit');

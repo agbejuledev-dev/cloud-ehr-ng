@@ -115,6 +115,16 @@ class User extends Authenticatable
         return $this->hasMany(Patient::class, 'registered_by');
     }
 
+    public function assignedAppointments(): HasMany
+    {
+        return $this->hasMany(Appointment::class, 'assigned_doctor_id');
+    }
+
+    public function createdAppointments(): HasMany
+    {
+        return $this->hasMany(Appointment::class, 'created_by');
+    }
+
     public function consultations(): HasMany
     {
         return $this->hasMany(Consultation::class, 'doctor_id');

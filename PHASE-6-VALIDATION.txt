@@ -1,0 +1,19 @@
+CloudEHR NG Phase 6 validation sequence
+
+1. php artisan optimize:clear
+2. php artisan db:seed
+3. npm run build
+4. php artisan test
+5. vendor\bin\pint --test
+6. Open http://cloud-ehr-ng.test
+7. Sign in as records@cloudehr.ng and open Appointments
+8. Sign in as doctor@cloudehr.ng and open an assigned appointment
+
+Expected security behavior:
+- Records Officer: schedule, reschedule, check in and cancel appointments
+- Doctor: view only assigned appointments; create, update and sign own consultation drafts
+- Nurse: view appointments and consultations; cannot schedule or author consultations
+- Other doctors cannot open or start another doctor's assigned appointment
+- Signed consultations become read-only
+- Numeric database identifiers and cross-patient consultation routes return 404
+- Conflicting doctor time slots are rejected

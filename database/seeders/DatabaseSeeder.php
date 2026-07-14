@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
                 AuthenticationUserSeeder::class,
                 PatientDemoSeeder::class,
                 ClinicalDemoSeeder::class,
+                AppointmentConsultationDemoSeeder::class,
             ]);
         }
     }

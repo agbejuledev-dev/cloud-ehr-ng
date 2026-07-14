@@ -31,6 +31,12 @@
             </div>
         </div>
         <div class="patient-profile-actions">
+            @can('create', App\Models\Appointment::class)
+                <a class="btn btn-primary" href="{{ route('appointments.create', ['patient' => $patient->public_id]) }}"><i class="bi bi-calendar-plus-fill me-1"></i> Schedule appointment</a>
+            @endcan
+            @can('create', App\Models\Consultation::class)
+                <a class="btn btn-primary" href="{{ route('patients.consultations.create', $patient) }}"><i class="bi bi-clipboard2-pulse-fill me-1"></i> New consultation</a>
+            @endcan
             @can('viewAny', App\Models\MedicalHistory::class)
                 <a class="btn btn-primary" href="{{ route('patients.clinical-records.index', $patient) }}"><i class="bi bi-clipboard2-pulse-fill me-1"></i> Clinical records</a>
             @endcan
@@ -86,6 +92,59 @@
             </section>
         </div>
     </div>
+
+    @if ($recentAppointments->isNotEmpty() || $recentConsultations->isNotEmpty())
+        <div class="row g-4 mt-1">
+            @can('viewAny', App\Models\Appointment::class)
+                <div class="col-xl-6">
+                    <section class="content-card h-100">
+                        <div class="content-card-header">
+                            <div><span class="section-kicker">Care coordination</span><h2>Recent appointments</h2><p>The five most recent scheduled visits.</p></div>
+                            <a class="btn btn-sm btn-outline-primary" href="{{ route('appointments.index', ['q' => $patient->patient_number]) }}">View schedule</a>
+                        </div>
+                        <div class="patient-activity-list">
+                            @forelse ($recentAppointments as $appointment)
+                                <a href="{{ route('appointments.show', $appointment) }}">
+                                    <span class="patient-activity-icon"><i class="bi bi-calendar-event-fill"></i></span>
+                                    <span>
+                                        <strong>{{ $appointment->scheduled_at->format('d M Y, H:i') }}</strong>
+                                        <small>{{ config('appointments.types.'.$appointment->appointment_type, ucfirst($appointment->appointment_type)) }} · {{ $appointment->assignedDoctor ? 'Dr. '.$appointment->assignedDoctor->first_name.' '.$appointment->assignedDoctor->last_name : 'Unassigned' }}</small>
+                                    </span>
+                                    <span class="appointment-status appointment-status--{{ $appointment->status }}">{{ config('appointments.statuses.'.$appointment->status, ucfirst($appointment->status)) }}</span>
+                                </a>
+                            @empty
+                                <div class="empty-state empty-state--compact"><span><i class="bi bi-calendar-x"></i></span><h3>No appointments recorded</h3></div>
+                            @endforelse
+                        </div>
+                    </section>
+                </div>
+            @endcan
+
+            @can('viewAny', App\Models\Consultation::class)
+                <div class="col-xl-6">
+                    <section class="content-card h-100">
+                        <div class="content-card-header">
+                            <div><span class="section-kicker">Clinical encounters</span><h2>Recent consultations</h2><p>Draft and signed doctor encounters.</p></div>
+                        </div>
+                        <div class="patient-activity-list">
+                            @forelse ($recentConsultations as $consultation)
+                                <a href="{{ route('patients.consultations.show', [$patient, $consultation]) }}">
+                                    <span class="patient-activity-icon"><i class="bi bi-clipboard2-pulse-fill"></i></span>
+                                    <span>
+                                        <strong>{{ $consultation->consulted_at->format('d M Y, H:i') }}</strong>
+                                        <small>Dr. {{ $consultation->doctor?->first_name }} {{ $consultation->doctor?->last_name }} · {{ \Illuminate\Support\Str::limit($consultation->chief_complaint, 60) }}</small>
+                                    </span>
+                                    <span class="appointment-status appointment-status--{{ $consultation->status === 'completed' ? 'completed' : 'scheduled' }}">{{ ucfirst($consultation->status) }}</span>
+                                </a>
+                            @empty
+                                <div class="empty-state empty-state--compact"><span><i class="bi bi-clipboard-x"></i></span><h3>No consultations recorded</h3></div>
+                            @endforelse
+                        </div>
+                    </section>
+                </div>
+            @endcan
+        </div>
+    @endif
 
     <div class="row g-4 mt-1">
         @foreach ([

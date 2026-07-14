@@ -30,3 +30,55 @@ for (const button of document.querySelectorAll('[data-password-toggle]')) {
         }
     });
 }
+
+const ageSource = document.querySelector('[data-age-source]');
+const ageOutput = document.querySelector('[data-age-output]');
+
+const updatePatientAge = () => {
+    if (!(ageSource instanceof HTMLInputElement) || !(ageOutput instanceof HTMLElement)) {
+        return;
+    }
+
+    if (!ageSource.value) {
+        ageOutput.textContent = 'Select date of birth';
+        return;
+    }
+
+    const birthDate = new Date(`${ageSource.value}T00:00:00`);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDifference = today.getMonth() - birthDate.getMonth();
+
+    if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate())) {
+        age -= 1;
+    }
+
+    ageOutput.textContent = Number.isFinite(age) && age >= 0 ? `${age} years` : 'Invalid date';
+};
+
+if (ageSource instanceof HTMLInputElement) {
+    ageSource.addEventListener('change', updatePatientAge);
+    updatePatientAge();
+}
+
+const passportInput = document.querySelector('[data-passport-input]');
+const passportPreview = document.querySelector('[data-passport-preview]');
+
+if (passportInput instanceof HTMLInputElement && passportPreview instanceof HTMLElement) {
+    passportInput.addEventListener('change', () => {
+        const [file] = passportInput.files ?? [];
+
+        if (!file) {
+            return;
+        }
+
+        const imageUrl = URL.createObjectURL(file);
+        passportPreview.replaceChildren();
+
+        const image = document.createElement('img');
+        image.src = imageUrl;
+        image.alt = 'Selected passport photograph preview';
+        image.addEventListener('load', () => URL.revokeObjectURL(imageUrl), { once: true });
+        passportPreview.append(image);
+    });
+}

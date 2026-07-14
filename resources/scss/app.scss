@@ -1075,3 +1075,420 @@ body {
         text-align: left;
     }
 }
+
+/* Phase 4: Patient registration and record management */
+.ehr-breadcrumb {
+    margin-bottom: 1rem;
+    font-size: 0.86rem;
+}
+
+.ehr-breadcrumb a {
+    color: var(--ehr-primary);
+    text-decoration: none;
+}
+
+.patient-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.patient-page-header h2 {
+    margin: 0.25rem 0 0.4rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.patient-page-header p {
+    max-width: 52rem;
+    margin: 0;
+    color: var(--ehr-muted);
+}
+
+.patient-form {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.patient-form-section {
+    padding: clamp(1.1rem, 2.5vw, 1.65rem);
+    border: 1px solid var(--ehr-border);
+    border-radius: 1.15rem;
+    background: #fff;
+    box-shadow: 0 0.65rem 1.8rem rgba(28, 65, 103, 0.055);
+}
+
+.patient-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1.25rem;
+}
+
+.patient-form-heading > span {
+    width: 2.8rem;
+    height: 2.8rem;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 0.85rem;
+    color: var(--ehr-primary);
+    background: rgba(13, 110, 253, 0.1);
+    font-size: 1.1rem;
+}
+
+.patient-form-heading h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.patient-form-heading p {
+    margin: 0.2rem 0 0;
+    color: var(--ehr-muted);
+    font-size: 0.86rem;
+}
+
+.patient-form-actions {
+    position: sticky;
+    z-index: 5;
+    bottom: 1rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--ehr-border);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0.85rem 2rem rgba(23, 32, 51, 0.1);
+}
+
+.patient-age-output {
+    display: flex;
+    align-items: center;
+    color: var(--ehr-primary-dark);
+    background: #f8fbff;
+    font-weight: 700;
+}
+
+.passport-upload-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 9rem;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+.passport-preview {
+    width: 9rem;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px dashed #a9bfd5;
+    border-radius: 1rem;
+    color: var(--ehr-muted);
+    background: #f5f9fd;
+    text-align: center;
+}
+
+.passport-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.passport-preview span {
+    font-size: 2rem;
+}
+
+.passport-preview small {
+    display: block;
+    margin-top: -1.7rem;
+    padding: 0 0.5rem;
+}
+
+.patient-search-card {
+    padding: 1.25rem;
+}
+
+.patient-table thead th {
+    padding: 0.9rem 1rem;
+    border-bottom-width: 1px;
+    background: #f5f8fc;
+    color: #526174;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+    white-space: nowrap;
+}
+
+.patient-table tbody td {
+    padding: 1rem;
+    color: #283548;
+    font-size: 0.88rem;
+}
+
+.patient-table tbody tr:hover {
+    background: #f9fcff;
+}
+
+.patient-table td small {
+    color: var(--ehr-muted);
+}
+
+.patient-table-person {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 15rem;
+}
+
+.patient-table-person > span {
+    width: 2.45rem;
+    height: 2.45rem;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 0.75rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--ehr-primary), var(--ehr-accent));
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.patient-table-person strong,
+.patient-table-person small {
+    display: block;
+}
+
+.patient-number-link {
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.patient-profile-hero {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.35rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: 1.25rem;
+    color: #fff;
+    background:
+        radial-gradient(circle at top right, rgba(71, 235, 204, 0.22), transparent 22rem),
+        linear-gradient(135deg, #073b88 0%, #0b5ed7 58%, #087e78 100%);
+    box-shadow: 0 1rem 2.8rem rgba(7, 59, 136, 0.2);
+}
+
+.patient-profile-photo {
+    width: 8rem;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.38);
+    border-radius: 1.15rem;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.patient-profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.patient-profile-copy h2 {
+    margin: 0.45rem 0 0.3rem;
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+}
+
+.patient-profile-copy > p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.patient-id-badge {
+    display: inline-flex;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.patient-profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1rem;
+}
+
+.patient-profile-tags span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.65rem;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 0.78rem;
+}
+
+.patient-profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.patient-profile-actions .btn-outline-secondary {
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #fff;
+}
+
+.patient-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+    border: 1px solid var(--ehr-border);
+    border-radius: 0.9rem;
+    overflow: hidden;
+}
+
+.patient-detail-grid > div {
+    padding: 0.9rem 1rem;
+    border-right: 1px solid var(--ehr-border);
+    border-bottom: 1px solid var(--ehr-border);
+}
+
+.patient-detail-grid > div:nth-child(even) {
+    border-right: 0;
+}
+
+.patient-detail-grid > div:nth-last-child(-n+2) {
+    border-bottom: 0;
+}
+
+.patient-detail-grid > div.wide {
+    grid-column: 1 / -1;
+    border-right: 0;
+}
+
+.patient-detail-grid dt {
+    margin-bottom: 0.25rem;
+    color: var(--ehr-muted);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+}
+
+.patient-detail-grid dd {
+    margin: 0;
+    color: #243248;
+    font-weight: 700;
+}
+
+.patient-record-counts {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.patient-record-counts div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 0.9rem;
+    border-radius: 0.75rem;
+    background: #f5f8fc;
+}
+
+.patient-record-counts span {
+    color: var(--ehr-muted);
+    font-size: 0.84rem;
+}
+
+.patient-record-counts strong {
+    font-size: 1.05rem;
+}
+
+.danger-zone {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid rgba(220, 53, 69, 0.22);
+    border-radius: 1rem;
+    background: rgba(220, 53, 69, 0.035);
+}
+
+.danger-zone p {
+    margin: 0.2rem 0 0;
+    color: var(--ehr-muted);
+    font-size: 0.84rem;
+}
+
+@media (max-width: 991.98px) {
+    .patient-profile-hero {
+        grid-template-columns: 6rem minmax(0, 1fr);
+    }
+
+    .patient-profile-photo {
+        width: 6rem;
+    }
+
+    .patient-profile-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .patient-page-header,
+    .danger-zone {
+        flex-direction: column;
+    }
+
+    .patient-page-header .btn,
+    .danger-zone .btn {
+        width: 100%;
+    }
+
+    .passport-upload-grid,
+    .patient-profile-hero,
+    .patient-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-profile-photo {
+        width: 7rem;
+    }
+
+    .patient-detail-grid > div,
+    .patient-detail-grid > div:nth-child(even),
+    .patient-detail-grid > div:nth-last-child(-n+2) {
+        border-right: 0;
+        border-bottom: 1px solid var(--ehr-border);
+    }
+
+    .patient-detail-grid > div:last-child {
+        border-bottom: 0;
+    }
+
+    .patient-form-actions {
+        position: static;
+        flex-direction: column-reverse;
+    }
+
+    .patient-form-actions .btn {
+        width: 100%;
+    }
+}

@@ -17,7 +17,10 @@ class DatabaseSeeder extends Seeder
         ]);
 
         if (! app()->isProduction()) {
-            $this->call(AuthenticationUserSeeder::class);
+            $this->call([
+                AuthenticationUserSeeder::class,
+                PatientDemoSeeder::class,
+            ]);
         }
     }
 }

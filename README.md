@@ -101,3 +101,7 @@ Production must use an approved SMTP or transactional email provider and HTTPS.
 - Do not use real patient data in development, demonstrations or screenshots.
 
 See `docs/phase-03-authentication.md` and `docs/chapter-four-evidence/phase-03-checklist.md`.
+
+## Phase 4 — Patient Registration and Management
+
+Phase 4 adds the authorized patient master index, complete demographic registration, next-of-kin and emergency contacts, private passport storage, search, patient profiles, updates, soft deletion, policies, audit events and automated tests.

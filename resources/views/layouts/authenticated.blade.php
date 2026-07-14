@@ -27,6 +27,18 @@
                     <i class="bi bi-grid-1x2-fill"></i><span>{{ $navigationRole?->name ?? 'Staff' }} Dashboard</span>
                 </a>
 
+                @can('viewAny', App\Models\Patient::class)
+                    <span class="app-nav-label mt-4">Patient records</span>
+                    <a class="app-nav-link {{ request()->routeIs('patients.index', 'patients.show', 'patients.edit') ? 'active' : '' }}" href="{{ route('patients.index') }}">
+                        <i class="bi bi-person-vcard-fill"></i><span>Patients</span>
+                    </a>
+                    @can('create', App\Models\Patient::class)
+                        <a class="app-nav-link {{ request()->routeIs('patients.create') ? 'active' : '' }}" href="{{ route('patients.create') }}">
+                            <i class="bi bi-person-plus-fill"></i><span>Register Patient</span>
+                        </a>
+                    @endcan
+                @endcan
+
                 @if ($navigationRoleSlug === 'administrator')
                     <span class="app-nav-label mt-4">Administration</span>
                     <a class="app-nav-link {{ request()->routeIs('health') ? 'active' : '' }}" href="{{ route('health') }}" target="_blank" rel="noopener">

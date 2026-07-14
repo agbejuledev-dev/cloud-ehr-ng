@@ -7,6 +7,8 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordChangeController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PatientController;
+use App\Http\Controllers\PatientPassportController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SystemHealthController;
 use Illuminate\Support\Facades\Route;
@@ -50,6 +52,17 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
         Route::put('/profile', [ProfileController::class, 'update'])
             ->middleware('permission:profile.update')
             ->name('profile.update');
+
+        Route::get('/patients', [PatientController::class, 'index'])->name('patients.index');
+        Route::get('/patients/create', [PatientController::class, 'create'])->name('patients.create');
+        Route::post('/patients', [PatientController::class, 'store'])->name('patients.store');
+        Route::get('/patients/{patient}', [PatientController::class, 'show'])->name('patients.show');
+        Route::get('/patients/{patient}/edit', [PatientController::class, 'edit'])->name('patients.edit');
+        Route::put('/patients/{patient}', [PatientController::class, 'update'])->name('patients.update');
+        Route::delete('/patients/{patient}', [PatientController::class, 'destroy'])->name('patients.destroy');
+        Route::get('/patients/{patient}/passport', PatientPassportController::class)
+            ->middleware('throttle:60,1')
+            ->name('patients.passport');
 
         Route::get('/health', SystemHealthController::class)
             ->middleware(['role:administrator', 'throttle:30,1'])

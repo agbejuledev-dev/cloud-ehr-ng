@@ -1,0 +1,118 @@
+@extends('layouts.authenticated')
+
+@section('title', $patient->patient_number)
+@section('page-title', 'Patient Record')
+
+@section('content')
+    <nav aria-label="breadcrumb" class="ehr-breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('patients.index') }}">Patients</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ $patient->patient_number }}</li>
+        </ol>
+    </nav>
+
+    <section class="patient-profile-hero">
+        <div class="patient-profile-photo">
+            @if ($patient->passport_path)
+                <img src="{{ route('patients.passport', $patient) }}" alt="Passport photograph for {{ $patient->full_name }}">
+            @else
+                <span>{{ strtoupper(substr($patient->first_name, 0, 1).substr($patient->surname, 0, 1)) }}</span>
+            @endif
+        </div>
+        <div class="patient-profile-copy">
+            <span class="patient-id-badge">{{ $patient->patient_number }}</span>
+            <h2>{{ $patient->full_name }}</h2>
+            <p>{{ ucfirst($patient->gender) }} · {{ $patient->age }} years · Born {{ $patient->date_of_birth->format('d M Y') }}</p>
+            <div class="patient-profile-tags">
+                <span><i class="bi bi-geo-alt-fill"></i> {{ $patient->state }}, {{ $patient->local_government }}</span>
+                <span><i class="bi bi-droplet-fill"></i> {{ $patient->blood_group ?: 'Blood group unknown' }}</span>
+                <span><i class="bi bi-shield-check"></i> Registered {{ $patient->registration_date->format('d M Y') }}</span>
+            </div>
+        </div>
+        <div class="patient-profile-actions">
+            @can('update', $patient)
+                <a class="btn btn-primary" href="{{ route('patients.edit', $patient) }}"><i class="bi bi-pencil-fill me-1"></i> Edit demographics</a>
+            @endcan
+            <a class="btn btn-outline-secondary" href="{{ route('patients.index') }}"><i class="bi bi-arrow-left me-1"></i> Patient list</a>
+        </div>
+    </section>
+
+    <div class="row g-4 mt-1">
+        <div class="col-xl-8">
+            <section class="content-card h-100">
+                <div class="content-card-header"><div><span class="section-kicker">Demographics</span><h2>Patient information</h2><p>Core identity and contact information.</p></div></div>
+                <dl class="patient-detail-grid">
+                    <div><dt>Full name</dt><dd>{{ $patient->full_name }}</dd></div>
+                    <div><dt>Patient ID</dt><dd>{{ $patient->patient_number }}</dd></div>
+                    <div><dt>Gender</dt><dd>{{ ucfirst($patient->gender) }}</dd></div>
+                    <div><dt>Date of birth</dt><dd>{{ $patient->date_of_birth->format('d F Y') }} ({{ $patient->age }} years)</dd></div>
+                    <div><dt>Phone</dt><dd>{{ $patient->phone ?: 'Not provided' }}</dd></div>
+                    <div><dt>Email</dt><dd>{{ $patient->email ?: 'Not provided' }}</dd></div>
+                    <div class="wide"><dt>Address</dt><dd>{{ $patient->address }}</dd></div>
+                    <div><dt>State</dt><dd>{{ $patient->state }}</dd></div>
+                    <div><dt>Local government</dt><dd>{{ $patient->local_government }}</dd></div>
+                    <div><dt>Marital status</dt><dd>{{ $patient->marital_status ? ucfirst($patient->marital_status) : 'Not provided' }}</dd></div>
+                    <div><dt>Occupation</dt><dd>{{ $patient->occupation ?: 'Not provided' }}</dd></div>
+                    <div><dt>Religion</dt><dd>{{ $patient->religion ?: 'Not provided' }}</dd></div>
+                    <div><dt>Nationality</dt><dd>{{ $patient->nationality }}</dd></div>
+                    <div><dt>Blood group</dt><dd>{{ $patient->blood_group ?: 'Unknown' }}</dd></div>
+                    <div><dt>Genotype</dt><dd>{{ $patient->genotype ?: 'Unknown' }}</dd></div>
+                </dl>
+            </section>
+        </div>
+
+        <div class="col-xl-4">
+            <section class="content-card h-100">
+                <div class="content-card-header"><div><span class="section-kicker">Record summary</span><h2>Clinical activity</h2><p>Linked clinical records created across modules.</p></div></div>
+                <div class="patient-record-counts">
+                    <div><span>Appointments</span><strong>{{ $patient->appointments_count }}</strong></div>
+                    <div><span>Consultations</span><strong>{{ $patient->consultations_count }}</strong></div>
+                    <div><span>Diagnoses</span><strong>{{ $patient->diagnoses_count }}</strong></div>
+                    <div><span>Prescriptions</span><strong>{{ $patient->prescriptions_count }}</strong></div>
+                    <div><span>Laboratory tests</span><strong>{{ $patient->laboratory_tests_count }}</strong></div>
+                </div>
+                <div class="access-summary mt-4">
+                    <div><span>Registered by</span><strong>{{ $patient->registeredBy?->first_name }} {{ $patient->registeredBy?->last_name }}</strong></div>
+                    <div><span>Staff ID</span><strong>{{ $patient->registeredBy?->staff_id ?? 'System' }}</strong></div>
+                    <div><span>Last updated</span><strong>{{ $patient->updated_at->format('d M Y, H:i') }}</strong></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        @foreach ([
+            ['Next of kin', $patient->nextOfKin(), 'bi-people-fill'],
+            ['Emergency contact', $patient->emergencyContact(), 'bi-telephone-fill'],
+        ] as [$label, $contact, $icon])
+            <div class="col-lg-6">
+                <section class="content-card h-100">
+                    <div class="content-card-header"><div><span class="section-kicker">Contact</span><h2>{{ $label }}</h2></div><span class="content-card-icon"><i class="bi {{ $icon }}"></i></span></div>
+                    @if ($contact)
+                        <dl class="patient-detail-grid patient-detail-grid--compact">
+                            <div><dt>Full name</dt><dd>{{ $contact->full_name }}</dd></div>
+                            <div><dt>Relationship</dt><dd>{{ $contact->relationship ?: 'Not provided' }}</dd></div>
+                            <div><dt>Phone</dt><dd>{{ $contact->phone }}</dd></div>
+                            <div><dt>Alternate phone</dt><dd>{{ $contact->alternate_phone ?: 'Not provided' }}</dd></div>
+                            <div class="wide"><dt>Address</dt><dd>{{ $contact->address ?: 'Not provided' }}</dd></div>
+                        </dl>
+                    @else
+                        <div class="empty-state"><span><i class="bi bi-person-x"></i></span><h3>Contact not recorded</h3></div>
+                    @endif
+                </section>
+            </div>
+        @endforeach
+    </div>
+
+    @can('delete', $patient)
+        <section class="danger-zone mt-4">
+            <div><strong>Archive patient record</strong><p>Soft deletion preserves the audit trail and related clinical data.</p></div>
+            <form method="POST" action="{{ route('patients.destroy', $patient) }}" onsubmit="return confirm('Archive this patient record?');">
+                @csrf
+                @method('DELETE')
+                <button class="btn btn-outline-danger" type="submit"><i class="bi bi-archive-fill me-1"></i> Archive record</button>
+            </form>
+        </section>
+    @endcan
+@endsection

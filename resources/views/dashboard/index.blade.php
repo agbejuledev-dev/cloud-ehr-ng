@@ -12,31 +12,30 @@
             </span>
             <p class="dashboard-eyebrow">{{ $dashboard['eyebrow'] }}</p>
             <h2>
-    Welcome,
-    @if ($dashboard['role_slug'] === 'doctor')
-        Dr. {{ $user->first_name }}.
-    @else
-        {{ $user->first_name }}.
-    @endif
-</h2>
-<p><strong>{{ $dashboard['headline'] }}</strong></p>
-<p>{{ $dashboard['description'] }}</p>
+                Welcome,
+                @if ($dashboard['role_slug'] === 'doctor')
+                    Dr. {{ $user->first_name }}.
+                @else
+                    {{ $user->first_name }}.
+                @endif
+            </h2>
+            <p><strong>{{ $dashboard['headline'] }}</strong></p>
             <p>{{ $dashboard['description'] }}</p>
         </div>
 
         <div class="role-display">
-           <span>Signed in as</span>
-<strong>
-    @if ($dashboard['role_slug'] === 'doctor')
-        Dr. {{ $user->first_name }} {{ $user->last_name }}
-    @else
-        {{ $user->first_name }} {{ $user->last_name }}
-    @endif
-</strong>
-<small>
-    {{ $dashboard['role_name'] }} · {{ $user->staff_id }} ·
-    {{ $user->department?->name ?? 'Department not assigned' }}
-</small>
+            <span>Signed in as</span>
+            <strong>
+                @if ($dashboard['role_slug'] === 'doctor')
+                    Dr. {{ $user->first_name }} {{ $user->last_name }}
+                @else
+                    {{ $user->first_name }} {{ $user->last_name }}
+                @endif
+            </strong>
+            <small>
+                {{ $dashboard['role_name'] }} · {{ $user->staff_id }} ·
+                {{ $user->department?->name ?? 'Department not assigned' }}
+            </small>
         </div>
     </section>
 

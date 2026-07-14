@@ -1,0 +1,17 @@
+CloudEHR NG Phase 4 validation
+==============================
+
+Static validation completed in the build environment:
+- All PHP and Blade files pass PHP syntax validation.
+- Patient routes use public ULID model binding.
+- Patient policy is explicitly registered.
+- Passport files use the private local disk.
+- Patient and contact writes use database transactions.
+- Phase 4 includes registration, authorization, search/update and passport tests.
+
+Runtime validation to execute on the user's configured MySQL environment:
+1. php artisan optimize:clear
+2. php artisan db:seed
+3. npm run build
+4. php artisan test
+5. vendor\bin\pint --test

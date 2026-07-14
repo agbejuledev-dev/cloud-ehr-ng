@@ -7,10 +7,14 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordChangeController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MedicalHistoryController;
+use App\Http\Controllers\NursingNoteController;
+use App\Http\Controllers\PatientClinicalRecordController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PatientPassportController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SystemHealthController;
+use App\Http\Controllers\VitalSignController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -56,6 +60,22 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
         Route::get('/patients', [PatientController::class, 'index'])->name('patients.index');
         Route::get('/patients/create', [PatientController::class, 'create'])->name('patients.create');
         Route::post('/patients', [PatientController::class, 'store'])->name('patients.store');
+
+        Route::get('/patients/{patient}/clinical-records', PatientClinicalRecordController::class)
+            ->name('patients.clinical-records.index');
+        Route::post('/patients/{patient}/medical-histories', [MedicalHistoryController::class, 'store'])
+            ->name('patients.medical-histories.store');
+        Route::put('/patients/{patient}/medical-histories/{medicalHistory}', [MedicalHistoryController::class, 'update'])
+            ->name('patients.medical-histories.update');
+        Route::post('/patients/{patient}/vital-signs', [VitalSignController::class, 'store'])
+            ->name('patients.vital-signs.store');
+        Route::put('/patients/{patient}/vital-signs/{vitalSign}', [VitalSignController::class, 'update'])
+            ->name('patients.vital-signs.update');
+        Route::post('/patients/{patient}/nursing-notes', [NursingNoteController::class, 'store'])
+            ->name('patients.nursing-notes.store');
+        Route::put('/patients/{patient}/nursing-notes/{nursingNote}', [NursingNoteController::class, 'update'])
+            ->name('patients.nursing-notes.update');
+
         Route::get('/patients/{patient}', [PatientController::class, 'show'])->name('patients.show');
         Route::get('/patients/{patient}/edit', [PatientController::class, 'edit'])->name('patients.edit');
         Route::put('/patients/{patient}', [PatientController::class, 'update'])->name('patients.update');

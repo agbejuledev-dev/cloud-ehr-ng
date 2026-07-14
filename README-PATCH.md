@@ -1,5 +1,3 @@
-# CloudEHR NG Phase 4 Patch
+# Phase 5 Patch Notes
 
-This patch adds the complete Patient Registration and Management module to the existing Phase 1–3 project.
-
-Run `apply-phase-4.ps1`, then execute the commands in `APPLY-PHASE-4.md`.
+The database tables needed by this module were created in Phase 2, so this patch does not run or add a migration. It adds controllers, Form Requests, policies, a clinical service, Blade interfaces, role adjustments, audit logging, demo data and automated tests.

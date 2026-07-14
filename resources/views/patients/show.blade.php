@@ -31,8 +31,11 @@
             </div>
         </div>
         <div class="patient-profile-actions">
+            @can('viewAny', App\Models\MedicalHistory::class)
+                <a class="btn btn-primary" href="{{ route('patients.clinical-records.index', $patient) }}"><i class="bi bi-clipboard2-pulse-fill me-1"></i> Clinical records</a>
+            @endcan
             @can('update', $patient)
-                <a class="btn btn-primary" href="{{ route('patients.edit', $patient) }}"><i class="bi bi-pencil-fill me-1"></i> Edit demographics</a>
+                <a class="btn btn-outline-primary" href="{{ route('patients.edit', $patient) }}"><i class="bi bi-pencil-fill me-1"></i> Edit demographics</a>
             @endcan
             <a class="btn btn-outline-secondary" href="{{ route('patients.index') }}"><i class="bi bi-arrow-left me-1"></i> Patient list</a>
         </div>
@@ -67,6 +70,9 @@
                 <div class="content-card-header"><div><span class="section-kicker">Record summary</span><h2>Clinical activity</h2><p>Linked clinical records created across modules.</p></div></div>
                 <div class="patient-record-counts">
                     <div><span>Appointments</span><strong>{{ $patient->appointments_count }}</strong></div>
+                    <div><span>Medical histories</span><strong>{{ $patient->medical_histories_count }}</strong></div>
+                    <div><span>Vital-sign entries</span><strong>{{ $patient->vital_signs_count }}</strong></div>
+                    <div><span>Nursing notes</span><strong>{{ $patient->nursing_notes_count }}</strong></div>
                     <div><span>Consultations</span><strong>{{ $patient->consultations_count }}</strong></div>
                     <div><span>Diagnoses</span><strong>{{ $patient->diagnoses_count }}</strong></div>
                     <div><span>Prescriptions</span><strong>{{ $patient->prescriptions_count }}</strong></div>

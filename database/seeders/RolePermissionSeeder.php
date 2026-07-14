@@ -92,7 +92,7 @@ class RolePermissionSeeder extends Seeder
             $matrix = [
                 'doctor' => [
                     'dashboard.view', 'patients.view', 'patients.search', 'medical_histories.view',
-                    'vital_signs.view', 'nursing_notes.view', 'appointments.view', 'consultations.view',
+                    'medical_histories.create', 'medical_histories.update', 'vital_signs.view', 'nursing_notes.view', 'appointments.view', 'consultations.view',
                     'consultations.create', 'consultations.update', 'diagnoses.view', 'diagnoses.create',
                     'diagnoses.update', 'prescriptions.view', 'prescriptions.create', 'prescriptions.update',
                     'laboratory_requests.view', 'laboratory_requests.create', 'laboratory_requests.update',

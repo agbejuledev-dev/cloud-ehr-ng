@@ -17,14 +17,30 @@ class MedicalHistory extends Model
     use HasFactory, HasPublicUlid, SoftDeletes;
 
     protected $fillable = [
-        'patient_id', 'recorded_by', 'past_illness', 'current_illness', 'family_history', 'allergies',
-        'operations', 'immunization', 'blood_pressure_history', 'lifestyle', 'smoking_status',
-        'alcohol_use', 'drug_history', 'notes', 'effective_from', 'is_current',
+        'patient_id',
+        'recorded_by',
+        'past_illness',
+        'current_illness',
+        'family_history',
+        'allergies',
+        'operations',
+        'immunization',
+        'blood_pressure_history',
+        'lifestyle',
+        'smoking_status',
+        'alcohol_use',
+        'drug_history',
+        'notes',
+        'effective_from',
+        'is_current',
     ];
 
     protected function casts(): array
     {
-        return ['effective_from' => 'date', 'is_current' => 'boolean'];
+        return [
+            'effective_from' => 'date',
+            'is_current' => 'boolean',
+        ];
     }
 
     public function patient(): BelongsTo

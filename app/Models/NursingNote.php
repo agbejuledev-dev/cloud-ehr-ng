@@ -16,7 +16,14 @@ class NursingNote extends Model
     /** @use HasFactory<NursingNoteFactory> */
     use HasFactory, HasPublicUlid, SoftDeletes;
 
-    protected $fillable = ['patient_id', 'appointment_id', 'nurse_id', 'note_type', 'note', 'observed_at'];
+    protected $fillable = [
+        'patient_id',
+        'appointment_id',
+        'nurse_id',
+        'note_type',
+        'note',
+        'observed_at',
+    ];
 
     protected function casts(): array
     {

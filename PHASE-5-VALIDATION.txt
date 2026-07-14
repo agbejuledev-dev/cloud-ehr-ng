@@ -1,0 +1,16 @@
+CloudEHR NG Phase 5 validation sequence
+
+1. php artisan optimize:clear
+2. php artisan db:seed
+3. npm run build
+4. php artisan test
+5. vendor\bin\pint --test
+6. Open http://cloud-ehr-ng.test
+7. Sign in as doctor or nurse and open a patient record
+8. Select Clinical records
+
+Expected security behavior:
+- Doctor: view clinical records and version medical history
+- Nurse: view medical history; create/update vital signs and nursing notes
+- Records Officer, Laboratory Scientist, Pharmacist: no access to the clinical-record workspace
+- Numeric IDs and cross-patient nested record updates are rejected

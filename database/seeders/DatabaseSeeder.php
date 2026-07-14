@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             $this->call([
                 AuthenticationUserSeeder::class,
                 PatientDemoSeeder::class,
+                ClinicalDemoSeeder::class,
             ]);
         }
     }

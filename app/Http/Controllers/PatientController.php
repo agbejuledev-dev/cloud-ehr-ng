@@ -88,6 +88,9 @@ class PatientController extends Controller
             'registeredBy:id,first_name,last_name,staff_id',
         ])->loadCount([
             'appointments',
+            'medicalHistories',
+            'vitalSigns',
+            'nursingNotes',
             'consultations',
             'diagnoses',
             'prescriptions',

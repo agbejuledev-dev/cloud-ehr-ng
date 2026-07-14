@@ -9,6 +9,7 @@ use App\Models\LaboratoryResult;
 use App\Models\LaboratoryTest;
 use App\Models\Patient;
 use App\Models\User;
+use App\Services\Security\SecureUploadService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +18,10 @@ use Illuminate\Validation\ValidationException;
 
 final class LaboratoryWorkflowService
 {
-    public function __construct(private readonly LaboratoryRequestNumberGenerator $numberGenerator) {}
+    public function __construct(
+        private readonly LaboratoryRequestNumberGenerator $numberGenerator,
+        private readonly SecureUploadService $secureUploadService,
+    ) {}
 
     /** @param array<string, mixed> $data */
     public function createRequest(Patient $patient, Consultation $consultation, array $data, User $actor): LaboratoryTest
@@ -167,17 +171,23 @@ final class LaboratoryWorkflowService
             return [];
         }
 
+        $settings = config('security.uploads.laboratory_result');
+        $stored = $this->secureUploadService->storePrivate(
+            $attachment,
+            'laboratory-results/'.$test->public_id,
+            $settings['mime_extensions'],
+            (int) $settings['max_kilobytes'],
+        );
+
         if ($existing?->attachment_path) {
             Storage::disk('local')->delete($existing->attachment_path);
         }
 
-        $path = $attachment->store('laboratory-results/'.$test->public_id, 'local');
-
         return [
-            'attachment_path' => $path,
-            'attachment_mime_type' => $attachment->getMimeType(),
-            'attachment_original_name' => $attachment->getClientOriginalName(),
-            'attachment_size_bytes' => $attachment->getSize(),
+            'attachment_path' => $stored['path'],
+            'attachment_mime_type' => $stored['mime_type'],
+            'attachment_original_name' => $stored['original_name'],
+            'attachment_size_bytes' => $stored['size_bytes'],
         ];
     }
 }

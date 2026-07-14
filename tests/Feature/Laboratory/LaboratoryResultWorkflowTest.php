@@ -35,7 +35,7 @@ class LaboratoryResultWorkflowTest extends TestCase
             'interpretation' => 'Mild anaemia.',
             'result_date' => now()->format('Y-m-d H:i:s'),
             'result_items' => [['parameter' => 'Haemoglobin', 'value' => '10.8', 'unit' => 'g/dL', 'reference' => '12–16']],
-            'attachment' => UploadedFile::fake()->create('fbc-report.pdf', 100, 'application/pdf'),
+            'attachment' => UploadedFile::fake()->createWithContent('fbc-report.pdf', "%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n%%EOF"),
         ])->assertRedirect();
 
         $result = LaboratoryResult::query()->firstOrFail();

@@ -1,9 +1,14 @@
 <?php
 
+use App\Http\Middleware\EnforceAllowedHost;
+use App\Http\Middleware\EnforceAuthenticatedSession;
+use App\Http\Middleware\EnforceHttps;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsurePasswordHasBeenChanged;
 use App\Http\Middleware\RequirePermission;
 use App\Http\Middleware\RequireRole;
+use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\VerifyRequestOrigin;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -19,6 +24,14 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
         $middleware->redirectGuestsTo(fn (Request $request): string => route('login'));
         $middleware->redirectUsersTo(fn (Request $request): string => route('dashboard'));
+
+        $middleware->web(append: [
+            SecurityHeaders::class,
+            EnforceAllowedHost::class,
+            EnforceHttps::class,
+            VerifyRequestOrigin::class,
+            EnforceAuthenticatedSession::class,
+        ]);
 
         $middleware->alias([
             'account.active' => EnsureAccountIsActive::class,

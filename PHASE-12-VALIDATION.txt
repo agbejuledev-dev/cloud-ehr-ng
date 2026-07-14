@@ -1,0 +1,18 @@
+Phase 12 validation target
+
+php artisan optimize:clear
+php artisan db:seed
+npm run build
+php artisan test
+vendor\bin\pint --test
+php artisan ehr:backup-database --verify
+php artisan schedule:list
+
+Expected new coverage:
+- security headers and no-store caching
+- approved host enforcement
+- same-origin unsafe-request validation
+- browser-bound and absolute-timeout sessions
+- MIME-content upload validation and random filenames
+- encrypted database backup generation and verification
+- cross-module public ULID route-key regression checks

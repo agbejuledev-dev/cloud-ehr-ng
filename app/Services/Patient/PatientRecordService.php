@@ -6,16 +6,19 @@ namespace App\Services\Patient;
 
 use App\Models\Patient;
 use App\Models\User;
+use App\Services\Security\SecureUploadService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Throwable;
 
 final class PatientRecordService
 {
-    public function __construct(private readonly PatientNumberGenerator $numberGenerator) {}
+    public function __construct(
+        private readonly PatientNumberGenerator $numberGenerator,
+        private readonly SecureUploadService $secureUploadService,
+    ) {}
 
     /** @param array<string, mixed> $data */
     public function create(array $data, User $registeredBy, ?UploadedFile $passport = null): Patient
@@ -133,13 +136,14 @@ final class PatientRecordService
 
     private function storePassport(Patient $patient, UploadedFile $passport): string
     {
-        $extension = strtolower($passport->extension() ?: 'jpg');
-        $filename = 'passport-'.Str::lower((string) Str::ulid()).'.'.$extension;
-
-        return $passport->storeAs(
+        $settings = config('security.uploads.passport');
+        $stored = $this->secureUploadService->storePrivate(
+            $passport,
             'patients/'.$patient->public_id.'/passport',
-            $filename,
-            'local',
+            $settings['mime_extensions'],
+            (int) $settings['max_kilobytes'],
         );
+
+        return $stored['path'];
     }
 }

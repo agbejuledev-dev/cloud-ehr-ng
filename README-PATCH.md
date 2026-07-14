@@ -1,5 +1,5 @@
-# CloudEHR NG Phase 11 Patch
+# CloudEHR NG Phase 12 Patch
 
-Apply this patch only after Phase 10 has been committed and the working tree is clean.
+Apply this patch only after Phase 11 has been committed and the working tree is clean.
 
-The patch adds the administrator Audit & Activity workspace, secure audit exports, credential redaction and append-only model protection.
+The patch adds host and origin validation, CSP and security headers, HTTPS enforcement, hardened authenticated sessions, content-verified private uploads, encrypted database backups, scheduled security-data pruning and cross-module ULID regression coverage.

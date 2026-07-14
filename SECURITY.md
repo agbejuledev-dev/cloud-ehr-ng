@@ -30,3 +30,16 @@ Security fixes are applied to the active `main` branch during project developmen
 - Remember-token rotation after password reset and password change.
 - Role and permission middleware for protected routes.
 - Authentication and profile audit events containing IP, browser, route and timestamp, but never passwords or reset tokens.
+
+## Phase 12 security hardening and data protection
+
+- Approved-host validation blocks host-header poisoning and unrecognized domains.
+- Unsafe requests with a supplied `Origin` or `Referer` must match the application origin.
+- Browser responses receive CSP, anti-framing, MIME-sniffing, referrer, permissions and cross-origin headers.
+- HTTPS is forced in production and HSTS is emitted only over secure requests.
+- Authenticated sessions have an absolute lifetime and are bound to a browser user-agent fingerprint.
+- Sensitive dynamic responses use private, no-store cache directives.
+- Patient photographs and laboratory attachments are stored privately using server-detected MIME types and random ULID filenames.
+- Database backups are line-by-line encrypted using the Laravel application key and protected by SHA-256 manifests.
+- Scheduled maintenance prunes expired backups, password-reset tokens and server-side sessions.
+- Public model binding continues to use non-sequential ULIDs to reduce IDOR exposure.

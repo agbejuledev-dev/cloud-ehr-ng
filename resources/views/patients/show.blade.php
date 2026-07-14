@@ -93,7 +93,7 @@
         </div>
     </div>
 
-    @if ($recentAppointments->isNotEmpty() || $recentConsultations->isNotEmpty())
+    @if ($recentAppointments->isNotEmpty() || $recentConsultations->isNotEmpty() || $recentDiagnoses->isNotEmpty())
         <div class="row g-4 mt-1">
             @can('viewAny', App\Models\Appointment::class)
                 <div class="col-xl-6">
@@ -138,6 +138,34 @@
                                 </a>
                             @empty
                                 <div class="empty-state empty-state--compact"><span><i class="bi bi-clipboard-x"></i></span><h3>No consultations recorded</h3></div>
+                            @endforelse
+                        </div>
+                    </section>
+                </div>
+            @endcan
+
+            @can('viewAny', App\Models\Diagnosis::class)
+                <div class="col-12">
+                    <section class="content-card">
+                        <div class="content-card-header">
+                            <div><span class="section-kicker">Diagnostic history</span><h2>Recent diagnoses</h2><p>The five most recent diagnoses recorded for this patient.</p></div>
+                        </div>
+                        <div class="diagnosis-list">
+                            @forelse ($recentDiagnoses as $diagnosis)
+                                <article class="diagnosis-list-card">
+                                    <div class="diagnosis-list-main">
+                                        <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                                            <span class="diagnosis-code">{{ $diagnosis->diagnosis_code ?: 'No code' }}</span>
+                                            <span class="diagnosis-badge diagnosis-badge--{{ $diagnosis->diagnosis_type }}">{{ config('diagnoses.types.'.$diagnosis->diagnosis_type, ucfirst($diagnosis->diagnosis_type)) }}</span>
+                                            <span class="diagnosis-severity diagnosis-severity--{{ $diagnosis->severity }}">{{ config('diagnoses.severities.'.$diagnosis->severity, ucfirst($diagnosis->severity)) }}</span>
+                                        </div>
+                                        <h3>{{ $diagnosis->diagnosis_description }}</h3>
+                                        <p>Dr. {{ $diagnosis->doctor?->first_name }} {{ $diagnosis->doctor?->last_name }} · {{ $diagnosis->diagnosed_at->format('d M Y, H:i') }}</p>
+                                    </div>
+                                    <a class="btn btn-sm btn-outline-primary" href="{{ route('patients.diagnoses.show', [$patient, $diagnosis]) }}">View diagnosis</a>
+                                </article>
+                            @empty
+                                <div class="empty-state empty-state--compact"><span><i class="bi bi-clipboard2-x"></i></span><h3>No diagnoses recorded</h3></div>
                             @endforelse
                         </div>
                     </section>

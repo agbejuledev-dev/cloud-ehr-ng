@@ -76,6 +76,9 @@ class ConsultationController extends Controller
         $consultation->load([
             'doctor:id,public_id,first_name,last_name,staff_id',
             'appointment',
+            'diagnoses' => fn ($query) => $query
+                ->with('doctor:id,public_id,first_name,last_name,staff_id')
+                ->latest('diagnosed_at'),
         ]);
 
         $auditLogger->record(

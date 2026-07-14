@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\PasswordChangeController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\ConsultationController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DiagnosisController;
 use App\Http\Controllers\MedicalHistoryController;
 use App\Http\Controllers\NursingNoteController;
 use App\Http\Controllers\PatientClinicalRecordController;
@@ -99,6 +100,17 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
             ->name('patients.consultations.update');
         Route::patch('/patients/{patient}/consultations/{consultation}/sign', [ConsultationController::class, 'sign'])
             ->name('patients.consultations.sign');
+
+        Route::get('/patients/{patient}/consultations/{consultation}/diagnoses/create', [DiagnosisController::class, 'create'])
+            ->name('patients.consultations.diagnoses.create');
+        Route::post('/patients/{patient}/consultations/{consultation}/diagnoses', [DiagnosisController::class, 'store'])
+            ->name('patients.consultations.diagnoses.store');
+        Route::get('/patients/{patient}/diagnoses/{diagnosis}', [DiagnosisController::class, 'show'])
+            ->name('patients.diagnoses.show');
+        Route::get('/patients/{patient}/diagnoses/{diagnosis}/edit', [DiagnosisController::class, 'edit'])
+            ->name('patients.diagnoses.edit');
+        Route::put('/patients/{patient}/diagnoses/{diagnosis}', [DiagnosisController::class, 'update'])
+            ->name('patients.diagnoses.update');
 
         Route::get('/patients/{patient}', [PatientController::class, 'show'])->name('patients.show');
         Route::get('/patients/{patient}/edit', [PatientController::class, 'edit'])->name('patients.edit');

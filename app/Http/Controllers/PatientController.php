@@ -8,6 +8,7 @@ use App\Http\Requests\StorePatientRequest;
 use App\Http\Requests\UpdatePatientRequest;
 use App\Models\Appointment;
 use App\Models\Consultation;
+use App\Models\Diagnosis;
 use App\Models\Patient;
 use App\Services\AuditLogger;
 use App\Services\Patient\PatientRecordService;
@@ -127,6 +128,18 @@ class PatientController extends Controller
                 ->get();
         }
 
+        $recentDiagnoses = collect();
+        if (Gate::allows('viewAny', Diagnosis::class)) {
+            $recentDiagnoses = $patient->diagnoses()
+                ->with([
+                    'doctor:id,public_id,first_name,last_name,staff_id',
+                    'consultation:id,public_id,patient_id,chief_complaint,status',
+                ])
+                ->latest('diagnosed_at')
+                ->limit(5)
+                ->get();
+        }
+
         $auditLogger->record(
             request: $request,
             event: 'patient',
@@ -136,7 +149,12 @@ class PatientController extends Controller
             description: 'Viewed patient record '.$patient->patient_number.'.',
         );
 
-        return view('patients.show', compact('patient', 'recentAppointments', 'recentConsultations'));
+        return view('patients.show', compact(
+            'patient',
+            'recentAppointments',
+            'recentConsultations',
+            'recentDiagnoses',
+        ));
     }
 
     public function edit(Patient $patient): View

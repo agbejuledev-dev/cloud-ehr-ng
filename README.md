@@ -1,5 +1,5 @@
-# CloudEHR NG Phase 6 Patch
+# CloudEHR NG Phase 7 Patch
 
-This patch adds appointment scheduling, check-in, cancellation and doctor consultation workflows to the completed Phase 5 project.
+This patch adds secure diagnosis management to the completed Phase 6 project.
 
-Apply it using `apply-phase-6.ps1`. The script copies the module files into the Laravel project and does not modify `.env`.
+Apply it using `apply-phase-7.ps1`. The script copies the diagnosis module files into the Laravel project and does not modify `.env`.

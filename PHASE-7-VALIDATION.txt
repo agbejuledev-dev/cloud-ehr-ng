@@ -1,0 +1,21 @@
+CloudEHR NG Phase 7 validation sequence
+
+1. php artisan optimize:clear
+2. php artisan db:seed
+3. npm run build
+4. php artisan test
+5. vendor\bin\pint --test
+6. Open http://cloud-ehr-ng.test
+7. Sign in as doctor@cloudehr.ng
+8. Open a draft consultation and record a diagnosis
+9. Sign in as nurse@cloudehr.ng and confirm diagnosis records are read-only
+
+Expected security behavior:
+- Assigned Doctor: create and update diagnoses only while the consultation is a draft
+- Administrator: diagnosis management within draft consultations
+- Nurse: view diagnoses but cannot create or edit them
+- Records Officer, Laboratory Scientist and Pharmacist: diagnosis access follows the configured permission matrix
+- Signed consultations lock their diagnoses against editing
+- Other doctors cannot add diagnoses to consultations they do not own
+- Numeric database identifiers and cross-patient diagnosis routes return 404
+- Invalid diagnosis types, severities, codes and future diagnosis timestamps are rejected

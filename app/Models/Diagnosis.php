@@ -17,8 +17,15 @@ class Diagnosis extends Model
     use HasFactory, HasPublicUlid, SoftDeletes;
 
     protected $fillable = [
-        'consultation_id', 'patient_id', 'doctor_id', 'diagnosis_code', 'diagnosis_description',
-        'severity', 'diagnosis_type', 'notes', 'diagnosed_at',
+        'consultation_id',
+        'patient_id',
+        'doctor_id',
+        'diagnosis_code',
+        'diagnosis_description',
+        'severity',
+        'diagnosis_type',
+        'notes',
+        'diagnosed_at',
     ];
 
     protected function casts(): array

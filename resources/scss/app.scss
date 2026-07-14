@@ -1864,3 +1864,132 @@ body {
         justify-self: start;
     }
 }
+
+
+/* Phase 7: diagnosis management */
+.diagnosis-hero {
+    align-items: center;
+    background: linear-gradient(135deg, #111827, #0f766e);
+    border-radius: 1.4rem;
+    color: #fff;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: space-between;
+    padding: 1.6rem;
+}
+
+.diagnosis-hero h2 {
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    margin: .7rem 0 .25rem;
+    max-width: 52rem;
+}
+
+.diagnosis-hero p {
+    color: rgba(255, 255, 255, .78);
+    margin: 0;
+}
+
+.diagnosis-consultation-summary {
+    background: #f8fafc;
+    border: 1px solid #dbeafe;
+    border-radius: 1rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 1rem;
+}
+
+.diagnosis-consultation-summary span,
+.diagnosis-consultation-summary small {
+    color: #64748b;
+    display: block;
+}
+
+.diagnosis-consultation-summary strong {
+    color: #0f172a;
+    display: block;
+    margin: .15rem 0;
+}
+
+.diagnosis-list {
+    display: grid;
+    gap: .85rem;
+}
+
+.diagnosis-list-card {
+    align-items: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 1rem;
+}
+
+.diagnosis-list-main {
+    min-width: 0;
+}
+
+.diagnosis-list-card h3 {
+    color: #0f172a;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.diagnosis-list-card p {
+    color: #64748b;
+    font-size: .86rem;
+    margin: .35rem 0 0;
+}
+
+.diagnosis-code,
+.diagnosis-badge,
+.diagnosis-severity {
+    border-radius: 999px;
+    display: inline-flex;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .025em;
+    padding: .35rem .65rem;
+    text-transform: uppercase;
+}
+
+.diagnosis-code { background: #e2e8f0; color: #334155; }
+.diagnosis-badge--provisional { background: #fef3c7; color: #92400e; }
+.diagnosis-badge--differential { background: #ede9fe; color: #6d28d9; }
+.diagnosis-badge--confirmed { background: #dcfce7; color: #166534; }
+.diagnosis-badge--ruled_out { background: #f1f5f9; color: #475569; }
+.diagnosis-severity--mild { background: #ecfdf5; color: #047857; }
+.diagnosis-severity--moderate { background: #dbeafe; color: #1d4ed8; }
+.diagnosis-severity--severe { background: #ffedd5; color: #c2410c; }
+.diagnosis-severity--critical { background: #fee2e2; color: #b91c1c; }
+
+.diagnosis-linked-consultation {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+}
+
+.diagnosis-linked-consultation h2 {
+    font-size: 1.1rem;
+    margin: .3rem 0;
+}
+
+.diagnosis-linked-consultation p {
+    color: #64748b;
+    margin: 0;
+}
+
+@media (max-width: 767.98px) {
+    .diagnosis-hero,
+    .diagnosis-list-card,
+    .diagnosis-linked-consultation {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .diagnosis-consultation-summary {
+        grid-template-columns: 1fr;
+    }
+}

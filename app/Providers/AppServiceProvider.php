@@ -6,12 +6,14 @@ namespace App\Providers;
 
 use App\Models\Appointment;
 use App\Models\Consultation;
+use App\Models\Diagnosis;
 use App\Models\MedicalHistory;
 use App\Models\NursingNote;
 use App\Models\Patient;
 use App\Models\VitalSign;
 use App\Policies\AppointmentPolicy;
 use App\Policies\ConsultationPolicy;
+use App\Policies\DiagnosisPolicy;
 use App\Policies\MedicalHistoryPolicy;
 use App\Policies\NursingNotePolicy;
 use App\Policies\PatientPolicy;
@@ -35,6 +37,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Patient::class, PatientPolicy::class);
         Gate::policy(Appointment::class, AppointmentPolicy::class);
         Gate::policy(Consultation::class, ConsultationPolicy::class);
+        Gate::policy(Diagnosis::class, DiagnosisPolicy::class);
         Gate::policy(MedicalHistory::class, MedicalHistoryPolicy::class);
         Gate::policy(VitalSign::class, VitalSignPolicy::class);
         Gate::policy(NursingNote::class, NursingNotePolicy::class);

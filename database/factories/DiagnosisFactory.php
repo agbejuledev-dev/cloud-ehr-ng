@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use App\Models\Consultation;
 use App\Models\Diagnosis;
 use App\Models\Patient;
 use App\Models\User;
@@ -18,13 +17,14 @@ class DiagnosisFactory extends Factory
     public function definition(): array
     {
         return [
-            'consultation_id' => Consultation::factory(),
+            'consultation_id' => null,
             'patient_id' => Patient::factory(),
             'doctor_id' => User::factory(),
-            'diagnosis_code' => fake()->optional()->bothify('???.##'),
+            'diagnosis_code' => fake()->optional()->bothify('A##.#'),
             'diagnosis_description' => fake()->sentence(),
             'severity' => fake()->randomElement(['mild', 'moderate', 'severe', 'critical']),
-            'diagnosis_type' => 'confirmed',
+            'diagnosis_type' => fake()->randomElement(['provisional', 'differential', 'confirmed']),
+            'notes' => fake()->optional()->paragraph(),
             'diagnosed_at' => now(),
         ];
     }

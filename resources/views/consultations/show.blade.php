@@ -8,7 +8,7 @@
         <ol class="breadcrumb mb-0">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
             <li class="breadcrumb-item"><a href="{{ route('patients.show', $patient) }}">{{ $patient->patient_number }}</a></li>
-            <li class="breadcrumb-item active">Consultation</li>
+            <li class="breadcrumb-item active" aria-current="page">Consultation</li>
         </ol>
     </nav>
 
@@ -18,9 +18,16 @@
             <h2>{{ $patient->full_name }}</h2>
             <p>{{ $patient->patient_number }} · {{ $consultation->consulted_at->format('d M Y, H:i') }}</p>
         </div>
-        <div class="d-flex gap-2">
+        <div class="d-flex flex-wrap gap-2">
+            @can('create', [App\Models\Diagnosis::class, $consultation])
+                <a class="btn btn-light" href="{{ route('patients.consultations.diagnoses.create', [$patient, $consultation]) }}">
+                    <i class="bi bi-clipboard2-check-fill me-1"></i> Add diagnosis
+                </a>
+            @endcan
             @can('update', $consultation)
-                <a class="btn btn-outline-primary" href="{{ route('patients.consultations.edit', [$patient, $consultation]) }}"><i class="bi bi-pencil-fill me-1"></i> Edit draft</a>
+                <a class="btn btn-outline-light" href="{{ route('patients.consultations.edit', [$patient, $consultation]) }}">
+                    <i class="bi bi-pencil-fill me-1"></i> Edit draft
+                </a>
             @endcan
             @can('sign', $consultation)
                 <form method="POST" action="{{ route('patients.consultations.sign', [$patient, $consultation]) }}" onsubmit="return confirm('Sign and complete this consultation? It will become read-only.');">
@@ -34,7 +41,7 @@
 
     <div class="row g-4 mt-1">
         <div class="col-xl-8">
-            <section class="content-card">
+            <section class="content-card h-100">
                 <div class="content-card-header"><div><span class="section-kicker">Clinical assessment</span><h2>Consultation details</h2></div></div>
                 <dl class="consultation-detail-list">
                     <div><dt>Chief complaint</dt><dd>{{ $consultation->chief_complaint }}</dd></div>
@@ -45,7 +52,7 @@
             </section>
         </div>
         <div class="col-xl-4">
-            <section class="content-card">
+            <section class="content-card h-100">
                 <div class="content-card-header"><div><span class="section-kicker">Record metadata</span><h2>Accountability</h2></div></div>
                 <div class="access-summary">
                     <div><span>Doctor</span><strong>Dr. {{ $consultation->doctor?->first_name }} {{ $consultation->doctor?->last_name }}</strong></div>
@@ -57,4 +64,53 @@
             </section>
         </div>
     </div>
+
+    @can('viewAny', App\Models\Diagnosis::class)
+        <section class="content-card mt-4">
+            <div class="content-card-header">
+                <div>
+                    <span class="section-kicker">Clinical decisions</span>
+                    <h2>Diagnoses</h2>
+                    <p>{{ $consultation->diagnoses->count() }} diagnosis record(s) linked to this consultation.</p>
+                </div>
+                @can('create', [App\Models\Diagnosis::class, $consultation])
+                    <a class="btn btn-sm btn-primary" href="{{ route('patients.consultations.diagnoses.create', [$patient, $consultation]) }}">
+                        <i class="bi bi-plus-lg me-1"></i> Record diagnosis
+                    </a>
+                @endcan
+            </div>
+
+            <div class="diagnosis-list">
+                @forelse ($consultation->diagnoses as $diagnosis)
+                    <article class="diagnosis-list-card">
+                        <div class="diagnosis-list-main">
+                            <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                                <span class="diagnosis-code">{{ $diagnosis->diagnosis_code ?: 'No code' }}</span>
+                                <span class="diagnosis-badge diagnosis-badge--{{ $diagnosis->diagnosis_type }}">
+                                    {{ config('diagnoses.types.'.$diagnosis->diagnosis_type, ucfirst($diagnosis->diagnosis_type)) }}
+                                </span>
+                                <span class="diagnosis-severity diagnosis-severity--{{ $diagnosis->severity }}">
+                                    {{ config('diagnoses.severities.'.$diagnosis->severity, ucfirst($diagnosis->severity)) }}
+                                </span>
+                            </div>
+                            <h3>{{ $diagnosis->diagnosis_description }}</h3>
+                            <p>Dr. {{ $diagnosis->doctor?->first_name }} {{ $diagnosis->doctor?->last_name }} · {{ $diagnosis->diagnosed_at->format('d M Y, H:i') }}</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a class="btn btn-sm btn-outline-primary" href="{{ route('patients.diagnoses.show', [$patient, $diagnosis]) }}">View</a>
+                            @can('update', $diagnosis)
+                                <a class="btn btn-sm btn-outline-secondary" href="{{ route('patients.diagnoses.edit', [$patient, $diagnosis]) }}">Edit</a>
+                            @endcan
+                        </div>
+                    </article>
+                @empty
+                    <div class="empty-state empty-state--compact">
+                        <span><i class="bi bi-clipboard2-x"></i></span>
+                        <h3>No diagnosis recorded</h3>
+                        <p>A diagnosis can be added while this consultation remains in draft.</p>
+                    </div>
+                @endforelse
+            </div>
+        </section>
+    @endcan
 @endsection

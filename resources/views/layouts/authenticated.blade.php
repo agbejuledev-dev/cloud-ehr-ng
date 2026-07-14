@@ -9,6 +9,11 @@
     @vite(['resources/scss/app.scss', 'resources/js/app.js'])
 </head>
 <body class="app-body">
+    @php
+        $navigationRole = auth()->user()->primaryRole();
+        $navigationRoleSlug = $navigationRole?->slug ?? 'hospital_staff';
+    @endphp
+
     <div class="app-shell">
         <aside class="app-sidebar">
             <a class="app-sidebar-brand" href="{{ route('dashboard') }}">
@@ -19,8 +24,16 @@
             <nav class="app-nav" aria-label="Main navigation">
                 <span class="app-nav-label">Workspace</span>
                 <a class="app-nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
-                    <i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span>
+                    <i class="bi bi-grid-1x2-fill"></i><span>{{ $navigationRole?->name ?? 'Staff' }} Dashboard</span>
                 </a>
+
+                @if ($navigationRoleSlug === 'administrator')
+                    <span class="app-nav-label mt-4">Administration</span>
+                    <a class="app-nav-link {{ request()->routeIs('health') ? 'active' : '' }}" href="{{ route('health') }}" target="_blank" rel="noopener">
+                        <i class="bi bi-activity"></i><span>System Health</span>
+                    </a>
+                @endif
+
                 <span class="app-nav-label mt-4">Account</span>
                 <a class="app-nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}" href="{{ route('profile.edit') }}">
                     <i class="bi bi-person-circle"></i><span>My Profile</span>
@@ -35,6 +48,7 @@
                 <div class="min-w-0">
                     <strong class="text-truncate d-block">{{ auth()->user()->name }}</strong>
                     <small class="text-truncate d-block">{{ auth()->user()->staff_id }}</small>
+                    <span class="sidebar-role-badge">{{ $navigationRole?->name ?? 'Hospital Staff' }}</span>
                 </div>
             </div>
         </aside>

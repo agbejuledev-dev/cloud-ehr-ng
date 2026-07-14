@@ -13,10 +13,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 
-Route::get('/health', SystemHealthController::class)
-    ->middleware('throttle:30,1')
-    ->name('health');
-
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
@@ -54,5 +50,9 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
         Route::put('/profile', [ProfileController::class, 'update'])
             ->middleware('permission:profile.update')
             ->name('profile.update');
+
+        Route::get('/health', SystemHealthController::class)
+            ->middleware(['role:administrator', 'throttle:30,1'])
+            ->name('health');
     });
 });

@@ -780,3 +780,298 @@ body {
         display: none;
     }
 }
+
+/* Role-aware workspace refinement */
+.dashboard-welcome--administrator {
+    background: linear-gradient(125deg, #073b88 0%, #0b5ed7 58%, #0d9488 100%);
+}
+
+.dashboard-welcome--doctor {
+    background: linear-gradient(125deg, #0754bc 0%, #0b5ed7 56%, #0f9c92 100%);
+}
+
+.dashboard-welcome--nurse {
+    background: linear-gradient(125deg, #0b5ed7 0%, #0879b9 54%, #109a88 100%);
+}
+
+.dashboard-welcome--records_officer {
+    background: linear-gradient(125deg, #073b88 0%, #1663c7 60%, #168aad 100%);
+}
+
+.dashboard-welcome--laboratory_scientist {
+    background: linear-gradient(125deg, #0a4f9e 0%, #1674c8 55%, #0d9488 100%);
+}
+
+.dashboard-welcome--pharmacist {
+    background: linear-gradient(125deg, #064e7a 0%, #0b6ab8 54%, #0f9c7f 100%);
+}
+
+.dashboard-eyebrow,
+.section-kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.075em;
+    font-weight: 800;
+}
+
+.dashboard-eyebrow {
+    margin: 0 0 0.45rem !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+    font-size: 0.72rem;
+}
+
+.role-display small {
+    display: block;
+    margin-top: 0.45rem;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.74rem;
+    line-height: 1.45;
+}
+
+.section-kicker {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--ehr-primary);
+    font-size: 0.68rem;
+}
+
+.metric-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.9rem 2rem rgba(31, 61, 94, 0.085);
+}
+
+.metric-card--success .metric-icon {
+    color: #117342;
+    background: rgba(25, 135, 84, 0.1);
+}
+
+.metric-card--info .metric-icon {
+    color: #0879b9;
+    background: rgba(13, 202, 240, 0.12);
+}
+
+.metric-card--warning .metric-icon {
+    color: #9a6700;
+    background: rgba(255, 193, 7, 0.14);
+}
+
+.metric-card--danger .metric-icon {
+    color: #b42318;
+    background: rgba(220, 53, 69, 0.1);
+}
+
+.metric-card--neutral .metric-icon {
+    color: #475569;
+    background: #edf2f7;
+}
+
+.metric-card strong {
+    overflow-wrap: anywhere;
+    font-size: 1.08rem;
+}
+
+.capability-grid {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.capability-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #e5edf5;
+    border-radius: 0.95rem;
+    background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+}
+
+.capability-card-icon,
+.activity-icon {
+    display: grid;
+    place-items: center;
+    color: var(--ehr-primary);
+    background: rgba(13, 110, 253, 0.09);
+}
+
+.capability-card-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.85rem;
+    font-size: 1.05rem;
+}
+
+.capability-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.capability-card h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+}
+
+.capability-card-heading span {
+    flex: 0 0 auto;
+    padding: 0.28rem 0.5rem;
+    border-radius: 999px;
+    color: #0f6b49;
+    background: rgba(25, 135, 84, 0.09);
+    font-size: 0.66rem;
+    font-weight: 800;
+}
+
+.capability-card p {
+    margin: 0.35rem 0 0;
+    color: var(--ehr-muted);
+    font-size: 0.84rem;
+    line-height: 1.55;
+}
+
+.access-summary {
+    overflow: hidden;
+    border: 1px solid #e5edf5;
+    border-radius: 0.9rem;
+    background: #f8fbfe;
+}
+
+.access-summary div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0.85rem;
+    border-bottom: 1px solid #e5edf5;
+}
+
+.access-summary div:last-child {
+    border-bottom: 0;
+}
+
+.access-summary span {
+    color: var(--ehr-muted);
+    font-size: 0.75rem;
+}
+
+.access-summary strong {
+    text-align: right;
+    font-size: 0.78rem;
+}
+
+.activity-list {
+    display: grid;
+    gap: 0.15rem;
+}
+
+.activity-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid #e9eff6;
+}
+
+.activity-item:last-child {
+    border-bottom: 0;
+}
+
+.activity-icon {
+    width: 2.45rem;
+    height: 2.45rem;
+    border-radius: 0.75rem;
+}
+
+.activity-item strong,
+.activity-item span {
+    display: block;
+}
+
+.activity-item strong {
+    font-size: 0.88rem;
+}
+
+.activity-item span,
+.activity-item time {
+    color: var(--ehr-muted);
+    font-size: 0.76rem;
+}
+
+.activity-item time {
+    text-align: right;
+}
+
+.empty-state {
+    padding: 2.5rem 1rem;
+    text-align: center;
+}
+
+.empty-state > span {
+    width: 3.25rem;
+    height: 3.25rem;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 0.85rem;
+    border-radius: 1rem;
+    color: var(--ehr-primary);
+    background: rgba(13, 110, 253, 0.08);
+    font-size: 1.25rem;
+}
+
+.empty-state h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.empty-state p {
+    max-width: 32rem;
+    margin: 0 auto;
+    color: var(--ehr-muted);
+    font-size: 0.84rem;
+}
+
+.security-control-list--compact > div {
+    padding: 0.78rem;
+}
+
+.security-control-list--compact strong {
+    font-size: 0.84rem;
+}
+
+.security-control-list--compact small {
+    font-size: 0.74rem;
+}
+
+.sidebar-role-badge {
+    display: inline-flex;
+    margin-top: 0.35rem;
+    padding: 0.2rem 0.42rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.62rem;
+    font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+    .capability-card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.45rem;
+    }
+
+    .activity-item {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .activity-item time {
+        grid-column: 2;
+        text-align: left;
+    }
+}

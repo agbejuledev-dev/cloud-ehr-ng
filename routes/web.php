@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\StaffUserController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\AuditLogExportController;
@@ -91,6 +92,35 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
             ->middleware('permission:profile.update')
             ->name('profile.update');
 
+        Route::prefix('administration/staff')->name('admin.staff.')->group(function (): void {
+            Route::get('/', [StaffUserController::class, 'index'])
+                ->middleware('permission:users.view')
+                ->name('index');
+            Route::get('/create', [StaffUserController::class, 'create'])
+                ->middleware('permission:users.create')
+                ->name('create');
+            Route::post('/', [StaffUserController::class, 'store'])
+                ->middleware(['permission:users.create', 'throttle:10,1'])
+                ->name('store');
+            Route::get('/{staffUser}', [StaffUserController::class, 'show'])
+                ->middleware('permission:users.view')
+                ->name('show');
+            Route::get('/{staffUser}/edit', [StaffUserController::class, 'edit'])
+                ->middleware('permission:users.update')
+                ->name('edit');
+            Route::put('/{staffUser}', [StaffUserController::class, 'update'])
+                ->middleware(['permission:users.update', 'throttle:20,1'])
+                ->name('update');
+            Route::patch('/{staffUser}/deactivate', [StaffUserController::class, 'deactivate'])
+                ->middleware(['permission:users.deactivate', 'throttle:10,1'])
+                ->name('deactivate');
+            Route::patch('/{staffUser}/reactivate', [StaffUserController::class, 'reactivate'])
+                ->middleware(['permission:users.deactivate', 'throttle:10,1'])
+                ->name('reactivate');
+            Route::patch('/{staffUser}/reset-password', [StaffUserController::class, 'resetPassword'])
+                ->middleware(['permission:users.update', 'throttle:5,1'])
+                ->name('reset-password');
+        });
         Route::get('/appointments', [AppointmentController::class, 'index'])->name('appointments.index');
         Route::get('/appointments/create', [AppointmentController::class, 'create'])->name('appointments.create');
         Route::post('/appointments', [AppointmentController::class, 'store'])->name('appointments.store');

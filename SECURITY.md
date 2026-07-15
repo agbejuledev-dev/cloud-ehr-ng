@@ -43,3 +43,7 @@ Security fixes are applied to the active `main` branch during project developmen
 - Database backups are line-by-line encrypted using the Laravel application key and protected by SHA-256 manifests.
 - Scheduled maintenance prunes expired backups, password-reset tokens and server-side sessions.
 - Public model binding continues to use non-sequential ULIDs to reduce IDOR exposure.
+
+## Phase 13 privileged-account controls
+
+Administrator staff management uses policy and permission checks, public ULID route keys, one-time temporary credentials, forced password replacement, database-session revocation, and safeguards protecting the final active administrator. Operational telemetry adds request correlation IDs and configurable slow-request logging.

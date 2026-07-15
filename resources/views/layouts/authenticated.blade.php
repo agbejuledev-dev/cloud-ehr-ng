@@ -80,7 +80,9 @@
 
                 @if ($navigationRoleSlug === 'administrator')
                     <span class="app-nav-label mt-4">Administration</span>
-                    <a class="app-nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}" href="{{ route('reports.index') }}">
+                    <a class="app-nav-link {{ request()->routeIs('admin.staff.*') ? 'active' : '' }}" href="{{ route('admin.staff.index') }}">
+                        <i class="bi bi-people-fill"></i><span>Staff Management</span>
+                    </a>                    <a class="app-nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}" href="{{ route('reports.index') }}">
                         <i class="bi bi-bar-chart-line-fill"></i><span>Reports & Exports</span>
                     </a>
                     <a class="app-nav-link {{ request()->routeIs('audit-logs.*') ? 'active' : '' }}" href="{{ route('audit-logs.index') }}">

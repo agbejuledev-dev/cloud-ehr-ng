@@ -2480,3 +2480,40 @@ body {
     .audit-detail-grid { grid-template-columns: 1fr; }
 }
 
+/* Phase 13: staff administration and reliability */
+.temporary-password-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(13, 110, 253, .2);
+    border-radius: 1rem;
+    background: rgba(13, 110, 253, .06);
+}
+
+.temporary-password-panel h2 {
+    margin: .25rem 0;
+}
+
+.temporary-password-panel p {
+    margin: 0;
+    color: var(--bs-secondary-color);
+}
+
+.temporary-password-panel code {
+    padding: .85rem 1rem;
+    border-radius: .75rem;
+    background: var(--bs-body-bg);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    user-select: all;
+}
+
+@media (max-width: 767.98px) {
+    .temporary-password-panel {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}

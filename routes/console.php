@@ -1,5 +1,8 @@
 <?php
 
+declare(strict_types=1);
+
+use App\Services\Reliability\SystemDiagnosticsService;
 use App\Services\Security\SecureDatabaseBackupService;
 use App\Services\Security\SecurityMaintenanceService;
 use Illuminate\Foundation\Inspiring;
@@ -47,6 +50,37 @@ Artisan::command('ehr:prune-security-data', function (SecurityMaintenanceService
     return Command::SUCCESS;
 })->purpose('Prune expired encrypted backups, reset tokens and sessions');
 
+Artisan::command('ehr:system-diagnostics {--json : Return the diagnostic result as JSON}', function (SystemDiagnosticsService $diagnostics): int {
+    $result = $diagnostics->run();
+
+    if ($this->option('json')) {
+        $this->line((string) json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+        return $result['passed'] ? Command::SUCCESS : Command::FAILURE;
+    }
+
+    $this->info('CloudEHR system diagnostics');
+
+    foreach ($result['checks'] as $name => $check) {
+        $label = $check['passed'] ? 'PASS' : 'FAIL';
+        $this->line(sprintf('[%s] %s: %s', $label, str_replace('_', ' ', ucfirst($name)), $check['message']));
+    }
+
+    if (! $result['passed']) {
+        $this->error('One or more system diagnostic checks failed.');
+
+        return Command::FAILURE;
+    }
+
+    $this->info('All system diagnostic checks passed.');
+
+    return Command::SUCCESS;
+})->purpose('Check database, cache, private storage and application-key readiness');
+
 Schedule::command('ehr:prune-security-data')
     ->dailyAt('02:30')
+    ->withoutOverlapping();
+
+Schedule::command('ehr:system-diagnostics')
+    ->hourly()
     ->withoutOverlapping();

@@ -5,6 +5,7 @@ use App\Http\Middleware\EnforceAuthenticatedSession;
 use App\Http\Middleware\EnforceHttps;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsurePasswordHasBeenChanged;
+use App\Http\Middleware\RequestTelemetry;
 use App\Http\Middleware\RequirePermission;
 use App\Http\Middleware\RequireRole;
 use App\Http\Middleware\SecurityHeaders;
@@ -27,6 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web(append: [
             SecurityHeaders::class,
+            RequestTelemetry::class,
             EnforceAllowedHost::class,
             EnforceHttps::class,
             VerifyRequestOrigin::class,

@@ -14,6 +14,7 @@ use App\Models\MedicalHistory;
 use App\Models\NursingNote;
 use App\Models\Patient;
 use App\Models\Prescription;
+use App\Models\User;
 use App\Models\VitalSign;
 use App\Policies\AppointmentPolicy;
 use App\Policies\ConsultationPolicy;
@@ -25,6 +26,7 @@ use App\Policies\MedicalHistoryPolicy;
 use App\Policies\NursingNotePolicy;
 use App\Policies\PatientPolicy;
 use App\Policies\PrescriptionPolicy;
+use App\Policies\UserPolicy;
 use App\Policies\VitalSignPolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\Paginator;
@@ -48,6 +50,7 @@ class AppServiceProvider extends ServiceProvider
 
         Paginator::useBootstrapFive();
         Gate::policy(Patient::class, PatientPolicy::class);
+        Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Appointment::class, AppointmentPolicy::class);
         Gate::policy(Consultation::class, ConsultationPolicy::class);
         Gate::policy(Diagnosis::class, DiagnosisPolicy::class);

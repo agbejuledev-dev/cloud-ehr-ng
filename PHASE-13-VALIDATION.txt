@@ -1,0 +1,22 @@
+PHASE 13 VALIDATION
+
+After applying the patch, run these commands one at a time:
+
+1. php artisan optimize:clear
+2. php artisan db:seed
+3. npm run build
+4. php artisan test
+5. vendor\bin\pint --test
+6. php artisan ehr:system-diagnostics
+7. git status
+
+Expected capabilities:
+- Administrator can search, create, view and edit staff accounts.
+- Administrator can assign an active role and department.
+- New and reset accounts receive a one-time temporary password.
+- Temporary-password accounts must change password before using the dashboard.
+- Deactivation revokes database-backed sessions.
+- The final active administrator cannot be removed or deactivated.
+- Dynamic responses contain X-Request-ID and Server-Timing headers.
+- Dashboard payloads use short-lived caching.
+- System diagnostics checks database, cache, private storage and APP_KEY.
